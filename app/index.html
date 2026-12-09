@@ -1016,7 +1016,7 @@ function parseConversation(raw){
   for(const l of lines){ if(WA1.test(l) || WA2.test(l)) dated++; if(dated >= 3) break }
   const isExport = dated >= 3;
   const out = [];
-  const push = (n,c,st) => { const o = {name:n.trim(), content:c.trim()}; if(st) o.stamp = st; out.push(o) };
+  const push = (n,c,st) => { const o = {name:n.trim().replace(/^[~\u202f\u00a0\s]+/, ""), content:c.trim()}; if(st) o.stamp = st; out.push(o) };
   const append = line => { if(out.length && line.trim()) out[out.length-1].content += "\n" + line.trim() };
 
   if(isExport){
@@ -1075,7 +1075,14 @@ function resolveTimes(msgs){
   });
 }
 function parseTelegramJson(text){
-  const data = JSON.parse(text);
+  let data = JSON.parse(text);
+  if(!Array.isArray(data.messages) && data.chats && Array.isArray(data.chats.list)){
+    // "Export Telegram data" puts every chat in one file: read the largest personal one
+    const lists = data.chats.list.filter(c => Array.isArray(c.messages));
+    const personal = lists.filter(c => c.type === "personal_chat");
+    const pool = personal.length ? personal : lists;
+    data = pool.sort((a,b) => b.messages.length - a.messages.length)[0] || { messages: [] };
+  }
   const out = [];
   for(const m of (data.messages || [])){
     if(m.type !== "message") continue;
@@ -1130,6 +1137,67 @@ async function readZipText(buf){
   return { text: new TextDecoder().decode(await new Response(stream).arrayBuffer()), name: pick.name };
 }
 
+// Reads only the parts of the zip it needs (index + chat file), so a 500 MB
+// export full of photos does not have to fit in a phone's memory.
+async function readZipFile(file){
+  const size = file.size;
+  const slice = async (a, b) => new Uint8Array(await file.slice(Math.max(0, a), Math.min(size, b)).arrayBuffer());
+  const tailLen = Math.min(size, 70000);
+  const tail = await slice(size - tailLen, size), tdv = new DataView(tail.buffer);
+  let eocd = -1;
+  for(let i = tail.length - 22; i >= 0; i--){ if(tdv.getUint32(i, true) === 0x06054b50){ eocd = i; break } }
+  if(eocd < 0) throw Object.assign(new Error("That zip could not be opened."), {code:"zip_open"});
+  let count = tdv.getUint16(eocd + 10, true), cdSize = tdv.getUint32(eocd + 12, true), cdOff = tdv.getUint32(eocd + 16, true);
+  if(cdOff === 0xFFFFFFFF || count === 0xFFFF){
+    // ZIP64: the real values sit in the ZIP64 end record just before
+    const loc = eocd - 20;
+    if(loc >= 0 && tdv.getUint32(loc, true) === 0x07064b50){
+      const z64 = Number(tdv.getBigUint64(loc + 8, true));
+      const rec = await slice(z64, z64 + 56), rdv = new DataView(rec.buffer);
+      count = Number(rdv.getBigUint64(32, true)); cdSize = Number(rdv.getBigUint64(40, true)); cdOff = Number(rdv.getBigUint64(48, true));
+    }
+  }
+  const cd = await slice(cdOff, cdOff + cdSize), dv = new DataView(cd.buffer);
+  const entries = []; let p = 0;
+  for(let i = 0; i < count && p + 46 <= cd.length; i++){
+    if(dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true);
+    let compSize = dv.getUint32(p + 20, true);
+    const nameLen = dv.getUint16(p + 28, true), extraLen = dv.getUint16(p + 30, true), commentLen = dv.getUint16(p + 32, true);
+    let localOff = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(cd.subarray(p + 46, p + 46 + nameLen));
+    if(compSize === 0xFFFFFFFF || localOff === 0xFFFFFFFF){
+      // ZIP64 extra field carries the 64-bit sizes and offset
+      let q = p + 46 + nameLen; const end = q + extraLen;
+      while(q + 4 <= end){
+        const id = dv.getUint16(q, true), len = dv.getUint16(q + 2, true);
+        if(id === 0x0001){ let r = q + 4;
+          if(dv.getUint32(p + 24, true) === 0xFFFFFFFF) r += 8;
+          if(compSize === 0xFFFFFFFF){ compSize = Number(dv.getBigUint64(r, true)); r += 8 }
+          if(localOff === 0xFFFFFFFF){ localOff = Number(dv.getBigUint64(r, true)) }
+        }
+        q += 4 + len;
+      }
+    }
+    entries.push({ name, method, compSize, localOff });
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  const ok = e => !/^__MACOSX/.test(e.name) && !/\/$/.test(e.name);
+  const pick = entries.find(e => ok(e) && /(^|\/)_chat\.txt$/i.test(e.name))
+            || entries.find(e => ok(e) && /\.txt$/i.test(e.name))
+            || entries.find(e => ok(e) && /\.json$/i.test(e.name));
+  if(!pick) throw Object.assign(new Error("There is no chat file inside that zip, only media."), {code:"zip_nochat"});
+  const lh = await slice(pick.localOff, pick.localOff + 30), ldv = new DataView(lh.buffer);
+  if(ldv.getUint32(0, true) !== 0x04034b50) throw Object.assign(new Error("That zip could not be opened."), {code:"zip_open"});
+  const dataStart = pick.localOff + 30 + ldv.getUint16(26, true) + ldv.getUint16(28, true);
+  const data = await slice(dataStart, dataStart + pick.compSize);
+  if(pick.method === 0) return { text: new TextDecoder().decode(data), name: pick.name };
+  if(pick.method !== 8) throw Object.assign(new Error("That zip uses a compression this browser cannot open."), {code:"zip_compress"});
+  if(typeof DecompressionStream === "undefined") throw Object.assign(new Error("This browser is too old to open a zip. Update it, or pick the .txt inside."), {code:"old_browser"});
+  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return { text: new TextDecoder().decode(await new Response(stream).arrayBuffer()), name: pick.name };
+}
+
 function loadFile(ev){
   const f = ev.target.files && ev.target.files[0]; if(!f) return;
   clearErr();
@@ -1140,19 +1208,17 @@ function loadFile(ev){
         ? parseTelegramJson(text) : parseConversation(text);
       acceptParsed(msgs, label);
     }catch(e){
+      track("import_failed", { reason: "parse" }, { flush:true });
       showErr("I could not read that file. For Telegram choose <b>Machine-readable JSON</b>, for WhatsApp the export as it comes.");
     }
   };
+  if(/\.zip$/i.test(f.name) || f.type === "application/zip"){
+    readZipFile(f).then(({ text, name }) => done(text, f.name + " \u2192 " + name))
+      .catch(e => { track("import_failed", { reason: e.code || "zip_open" }, { flush:true }); showErr(esc(e.message)) });
+    return;
+  }
   const r = new FileReader();
-  if(/\.zip$/i.test(f.name)){
-    r.onload = async () => {
-      try{
-        const { text, name } = await readZipText(r.result);
-        done(text, f.name + " \u2192 " + name);
-      }catch(e){ showErr(esc(e.message)) }
-    };
-    r.readAsArrayBuffer(f);
-  } else {
+  {
     r.onload = () => done(typeof r.result === "string" ? r.result : "", f.name);
     r.readAsText(f);
   }
@@ -1216,6 +1282,7 @@ function acceptParsed(msgs, fileName, opts){
   // Any real import clears the sample; only trySample() sets it.
   sampleId = (opts && opts.sampleId) || null;
   if(!msgs || msgs.length < 4){
+    track("import_failed", { reason: "too_few" }, { flush:true });
     showErr("I could only read " + (msgs ? msgs.length : 0) + " messages from that. If you pasted text, each line needs to start with who said it, like <b>Sophie: hey</b>.");
     return;
   }
