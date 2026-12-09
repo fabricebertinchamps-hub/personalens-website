@@ -2156,6 +2156,7 @@ function tgError(e){
 // ---------- install ----------
 let deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e });
+if("serviceWorker" in navigator){ window.addEventListener("load", () => { navigator.serviceWorker.register("/app/sw.js", { scope: "/app/" }).catch(() => {}) }) }
 function isStandalone(){ return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true }
 const ICO = {
   share: '<svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
