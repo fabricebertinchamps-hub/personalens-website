@@ -43,6 +43,11 @@
 .rep-hero .sampletag{display:inline-block;margin:0 0 14px 8px;background:#FBB35F;color:#25375B;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .sample-cta{background:var(--cream-warm);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;margin:0 0 16px;font-size:14.5px;color:var(--text-2);line-height:1.5}
 .sample-cta .btn{margin-top:10px}
+.sample-tabs{margin:14px 0 0;flex-wrap:wrap}
+.sample-chat{margin-top:12px}.sample-chat summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.sample-chat div{max-height:340px;overflow:auto;margin-top:8px;background:#fff;border-radius:10px;padding:10px 14px}.sample-chat p{margin:0 0 7px;font-size:14px}
+#out,#p1,#p2,#p3{scroll-margin-top:76px}
+.see-sample{margin:14px 0 0}
 .steps-rail{display:flex;gap:6px;margin:22px 0 26px}
 .rail{flex:1;height:4px;border-radius:2px;background:var(--border)}
 .rail.on{background:var(--navy)}
@@ -383,6 +388,8 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
   </div>
   <p class="lede" style="color:var(--text-2);margin:0 0 4px;font-size:16px">Six lenses, one real conversation, a structured reading in about three minutes.</p>
 
+  <p class="see-sample"><button type="button" class="sample-btn" onclick="trySample()">See a finished reading first<span>A made-up chat, already read. Opens at once.</span></button></p>
+
   <div class="steps-rail"><div class="rail on" id="r1"></div><div class="rail" id="r2"></div><div class="rail" id="r3"></div><div class="rail" id="r4"></div></div>
 
   <div id="err" class="err hide"></div>
@@ -410,7 +417,7 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
     <div class="src-grid" id="srcGrid"></div>
     <p class="privacy-line" id="privacyLine">Your chat is sent securely to an AI model that writes your reading. We do not keep it. No account. <a id="privacyLink" href="/guides/is-it-safe-to-upload-chat-to-ai.html">Is it safe?</a></p>
     <div class="sample-row">
-      <button type="button" class="sample-btn" id="sampleBtn" onclick="trySample()">No chat handy? Try a sample conversation<span>A short, made-up chat for the lens you picked. Free, and it does not use your reading.</span></button>
+<button type="button" class="sample-btn" id="sampleBtn" onclick="trySample()">No chat handy? See a finished reading<span>A made-up chat, read with the lens you picked. Free, and it does not use your reading.</span></button>
     </div>
 
     <div id="howWrap" class="hide" style="margin-top:22px">
@@ -616,7 +623,7 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
   </p>
 </div>
 
-<script src="/app/i18n.js?v=1"></script>
+<script src="/app/i18n.js?v=3"></script>
 <script>
 const API = "https://personalens-api.personalens.workers.dev";
 
@@ -1096,7 +1103,28 @@ const SAMPLES = {
   group: { me:"Bea", target:"Jonas", text:"[06/10/2026, 19:02:07] Jonas: Ok team. Hiking weekend. 7 to 9 November. Lake District. Who's in\n[06/10/2026, 19:03:24] Felix: in. as long as nobody makes me get up before 8\n[06/10/2026, 19:03:41] Bea: IN 🙌\n[06/10/2026, 19:05:58] Jonas: Felix we're climbing Helvellyn, we are getting up before 8\n[06/10/2026, 19:05:59] Felix: then I am out\n[06/10/2026, 19:05:59] Felix: (I'm in)\n[06/10/2026, 19:06:49] Bea: hahaha\n[06/10/2026, 19:30:06] Ines: I'm in too. Can I let you know about Friday though? Might have to work\n[06/10/2026, 19:31:23] Jonas: Sure. I'll find a cottage for 4 and we can sort the details later\n[06/10/2026, 19:32:40] Bea: Jonas the planner strikes again\n[06/10/2026, 19:32:57] Jonas: someone has to 😂\n[08/10/2026, 13:15:14] Jonas: Found two cottages. Option A: Grasmere, cosy, £95 each. Option B: Glenridding, by the lake, £120 each but has a hot tub\n[08/10/2026, 13:16:31] Felix: B. it's not even a question\n[08/10/2026, 13:16:48] Bea: B obviously 🛁\n[08/10/2026, 13:20:05] Jonas: Ines?\n[08/10/2026, 16:02:22] Jonas: @Ines?\n[08/10/2026, 18:44:39] Ines: Sorry, been in meetings all day. B is a bit much for me right now honestly. Could we do A?\n[08/10/2026, 18:46:56] Felix: hot tub though 😭\n[08/10/2026, 18:47:13] Bea: I'm happy with A! Cosy is good\n[08/10/2026, 18:50:30] Jonas: Ok A it is. Booking now so we don't lose it\n[08/10/2026, 18:51:47] Felix: rip hot tub, gone but not forgotten\n[08/10/2026, 18:52:04] Ines: Thanks guys, I appreciate it 🙏\n[15/10/2026, 20:10:21] Bea: Car sharing? I can drive, 4 seats\n[15/10/2026, 20:11:38] Felix: I call shotgun. I bring snacks and opinions\n[15/10/2026, 20:12:55] Jonas: I'll ride with Bea. Ines?\n[15/10/2026, 20:40:12] Ines: Still waiting to hear about Friday 😞 I might have to come up Saturday morning by train\n[15/10/2026, 20:41:29] Bea: No stress, we'll work it out\n[15/10/2026, 20:42:46] Jonas: Train gets into Windermere at 10ish, one of us can pick you up\n[15/10/2026, 20:43:03] Ines: That's so kind, thank you\n[22/10/2026, 11:00:20] Jonas: Kit check. Waterproofs, proper boots, head torch, layers. It'll be cold at the top\n[22/10/2026, 11:01:37] Felix: does a hoodie count as layers\n[22/10/2026, 11:01:54] Jonas: no\n[22/10/2026, 11:02:11] Felix: two hoodies?\n[22/10/2026, 11:02:28] Bea: 😂😂\n[22/10/2026, 11:03:45] Jonas: Felix I'm begging you\n[22/10/2026, 11:05:02] Felix: fine I'll borrow my brother's coat. it has a fur hood. I will look magnificent\n[22/10/2026, 11:06:19] Bea: we're going to have so many photos of you\n[22/10/2026, 11:30:36] Ines: Good news, I got Friday off! I can come with you all 🎉\n[22/10/2026, 11:31:53] Bea: YESSS\n[22/10/2026, 11:31:59] Jonas: Amazing 🙌\n[22/10/2026, 11:32:27] Felix: the gang is complete\n[30/10/2026, 21:15:44] Jonas: Proposed plan. Sat: Helvellyn via Striding Edge, leave 7:30. Sun: easy lake walk then pub lunch\n[30/10/2026, 21:17:01] Bea: Love it\n[30/10/2026, 21:20:18] Felix: 7:30 is a crime but I accept the plan\n[30/10/2026, 21:35:35] Ines: Can I say something? I'm a bit nervous about Striding Edge. I've read it's quite exposed and I'm not great with heights\n[30/10/2026, 21:37:52] Ines: I don't want to slow everyone down\n[30/10/2026, 21:39:09] Bea: You won't slow anyone down! We can do the other route up together if you want\n[30/10/2026, 21:40:26] Felix: honestly I'm also scared of it, I was just going to pretend I wasn't\n[30/10/2026, 21:40:43] Ines: haha really?\n[30/10/2026, 21:41:00] Felix: 100%. I have a fur hood, not a death wish\n[30/10/2026, 21:42:17] Jonas: Ok good to know. Let's do the Swirral Edge path instead, still great views, less scrambling\n[30/10/2026, 21:43:34] Jonas: Should have checked with everyone before planning the hard route, my bad\n[30/10/2026, 21:44:51] Ines: Thank you, that's a relief 🙏\n[07/11/2026, 18:20:08] Bea: Leaving mine in 10. Felix you better be outside\n[07/11/2026, 18:31:25] Felix: I'm outside. I've been outside for 6 minutes. I am a changed man\n[07/11/2026, 18:32:42] Bea: who are you\n[07/11/2026, 18:32:59] Jonas: screenshot this\n[07/11/2026, 22:47:16] Ines: The cottage is perfect. Thank you for organising Jonas\n[07/11/2026, 22:48:33] Jonas: Team effort 😊\n[07/11/2026, 22:50:50] Felix: the fireplace is my new best friend\n[07/11/2026, 22:51:07] Bea: we have known you for 9 years Felix\n[08/11/2026, 06:55:24] Jonas: Morning! Porridge in 15\n[08/11/2026, 06:58:41] Felix: why is it dark. why do we live like this\n[08/11/2026, 07:00:58] Bea: 😂\n[08/11/2026, 16:40:15] Jonas: What a day. Everyone made it up and down in one piece\n[08/11/2026, 16:41:32] Ines: I'm so glad I came. That view from the top 😍\n[08/11/2026, 16:42:49] Bea: Ines you were brilliant on the ridge\n[08/11/2026, 16:43:06] Ines: I was scared the whole time haha but it was worth it\n[08/11/2026, 16:44:23] Felix: I cried a bit at the summit but it was the wind\n[08/11/2026, 16:44:40] Bea: sure Felix\n[08/11/2026, 16:45:57] Felix: the wind 😤\n[10/11/2026, 09:30:14] Bea: Photos are in the shared album! Felix in the fur hood is my new wallpaper\n[10/11/2026, 09:45:31] Felix: I look like a heroic yak\n[10/11/2026, 09:46:48] Ines: majestic yak\n[10/11/2026, 09:50:05] Jonas: Same time next year? I'll start a list\n[10/11/2026, 09:51:22] Felix: of course you will\n[10/11/2026, 09:52:39] Bea: Jonas never change\n[10/11/2026, 09:55:56] Ines: Count me in. And maybe a hot tub next time? 😄\n[10/11/2026, 09:56:13] Felix: FINALLY. justice" },
 };
 // ==samples:end==
-function trySample(){
+// A finished reading of the sample chat, ready made for every lens and
+// language: opens at once, no waiting and no AI call.
+async function trySample(slug){
+  clearErr();
+  slug = LENS_BY_SLUG[slug] ? slug : lens ? slugOf(lens.id) : "romantic";
+  const lc = CODE_BY_LANG[$("lang").value] || "en";
+  try{
+    const r = await fetch(`/app/samples/${slug}.${lc}.json`);
+    if(!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    track("import_method", { method: "sample" });
+    render(d.report, { lens: LENSES.find(l => l.id === LENS_BY_SLUG[slug]), who: d.who, n: d.n, sample: true, chat: d.chat, english: lc !== "en" && slug !== "romantic" });
+  }catch(e){ lens ? sampleLive() : showErr("The sample reading did not come through. Give it a minute and try again.") }
+}
+function sampleTop(){
+  const cur = slugOf(repMeta.lens.id);
+  return `<div class="sample-cta"><b>This is a sample reading of a made-up conversation.</b> <span>Yours reads your real chat the same way, and the first one is free.</span>
+      <br><button class="btn btn-primary" onclick="readMine()">Read my own conversation</button>
+      ${repMeta.chat ? `<div class="tabs sample-tabs">${LENSES.map(l => `<button class="tab${slugOf(l.id) === cur ? " on" : ""}" onclick="trySample('${slugOf(l.id)}')">${l.name}</button>`).join("")}</div>
+      <details class="sample-chat"><summary>Read the chat first</summary>${repMeta.english ? `<p>The sample chat is in English. Your own reading works in your language.</p>` : ""}<div data-notr>${repMeta.chat.map(m => `<p><b>${esc(m[0])}</b> ${esc(m[1])}</p>`).join("")}</div></details>` : ""}</div>`;
+}
+function sampleLive(){
   clearErr();
   if(!lens){
     showErr("Pick a lens first, then try the sample conversation for it.");
@@ -1970,7 +1998,7 @@ function scannerHighlight(){
   const tag = SCAN_TAGS[SCAN.hlCount % SCAN_TAGS.length];
   SCAN.hlCount++;
   pick.classList.add("scan-hl");
-  pick.setAttribute("data-tag", tag);
+  pick.setAttribute("data-tag", window.PLi18n ? PLi18n.t(tag) : tag);
   // remove highlight after 2.5s
   setTimeout(() => { pick.classList.remove("scan-hl"); pick.removeAttribute("data-tag") }, 2500);
 }
@@ -2582,7 +2610,7 @@ function sectionBadge(key, v){
     if(typeof v.investment_score === "number") return v.investment_score + "/100";
     if(typeof v.overall_count === "number") return String(v.overall_count);
     if(v.overall_interest_level) return String(v.overall_interest_level);
-    if(v.primary_style) return String(v.primary_style).split(" ")[0];
+    if(v.primary_style) return String(v.primary_style).split(/[\s,;(]/)[0];
   }
   if(Array.isArray(v)) return String(v.length);
   return "";
@@ -2612,8 +2640,7 @@ function render(data, meta){
   if(cut){ headline = cut[1]; rest = cut[2] }
   const headCls = headline.length > 150 ? " long" : "";
 
-  let html = repMeta.sample ? `<div class="sample-cta"><b>This is a sample reading of a made-up conversation.</b> Yours reads your real chat the same way, and the first one is free.
-      <br><button class="btn btn-primary" onclick="readMine()">Read my own conversation</button></div>` : "";
+  let html = repMeta.sample ? sampleTop() : "";
   html += `<div class="rep-hero">
       <span class="lenstag"><img src="/assets/${lens_ ? lens_.icon : "appicon.png"}" alt="">${esc(lens_ ? lens_.name : "")} Lens</span>${repMeta.sample ? `<span class="sampletag">Sample reading</span>` : ""}
       ${headline ? `<h2 class="${headCls.trim()}">${esc(headline)}</h2>` : ""}
@@ -2643,7 +2670,8 @@ function render(data, meta){
       </details>`;
   }).join("");
 
-  html += `<div class="repbar">
+  if(repMeta.sample) html += `<div class="sample-cta" style="margin-top:16px"><b>Curious what yours says?</b> <span>Your first reading is free. No account.</span></div>`;
+  html += repMeta.sample ? `<div class="repbar"><button class="btn btn-primary" onclick="readMine()">Read my own conversation</button></div>` : `<div class="repbar">
       <button class="btn btn-primary" onclick="shareImage()">Share image</button>
       <button class="btn" style="background:var(--cream-warm);color:var(--ink)" onclick="shareReport()">Share text</button>
       <button class="btn" style="background:var(--cream-warm);color:var(--ink)" onclick="printReport()">PDF</button>
@@ -2777,7 +2805,7 @@ function libClear(){
   b.textContent = "Delete all my readings"; paintLib(); toast("All readings deleted from this browser.");
 }
 function readMine(){
-  $("p2").scrollIntoView({behavior:"smooth",block:"start"});
+  $(lens ? "p2" : "p1").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function printReport(){
   document.querySelectorAll("#out details.sect").forEach(d => d.open = true);
@@ -2854,6 +2882,8 @@ $("lang").addEventListener("change", () => { paintPlans(); paintRestore(); apply
   try{ if(dl.src) sessionStorage.setItem("pl_src", dl.src) }catch(_){}
   // a lens in the link behaves exactly like tapping it
   if(dl.lensId) pickLens(dl.lensId);
+  const wantSample = (new URLSearchParams(location.search).get("sample") || "").toLowerCase();
+  if(LENS_BY_SLUG[wantSample]) await trySample(wantSample);
   await loadSession();
   let opened = false;
   try{ opened = !!sessionStorage.getItem("pl_opened"); sessionStorage.setItem("pl_opened", "1") }catch(_){}
@@ -2872,8 +2902,3 @@ $("lang").addEventListener("change", () => { paintPlans(); paintRestore(); apply
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5433df6084448bfb1126a4a7d790d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
-
-Tab Context:
-- Executed on tabId: seed
-- Available tabs:
-  • tabId seed: "https://raw.githubusercontent.com/fabricebertinchamps-hub/personalens-website/main/app/index.html" ("https://raw.githubusercontent.com/fabricebertinchamps-hub/personalens-website/main/app/index.html")
