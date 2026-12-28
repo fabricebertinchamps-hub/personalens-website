@@ -1975,7 +1975,7 @@ function buildPayload(){
     deviceId: deviceId(), analysis_type: lens.id, language: $("lang").value,
     messages: msgs, features: f,
     metadata: {
-      total_messages: msgs.length, target_messages: f.target_messages, other_messages: f.other_messages,
+      total_messages: msgs.length, target_messages: f.target_messages, other_messages: group ? read.filter(m => m.name === meName).length : f.other_messages,
       avg_message_length_words: Math.round(f.avg_msg_length_words),
       date_range: hasTime ? stampOf(timed[0].time) + " to " + stampOf(timed[timed.length-1].time)
         : "not available. This chat was imported without message times, so ignore every figure below about response time, who starts or ends conversations, bursts, gaps and time of day, and say nothing about them",
