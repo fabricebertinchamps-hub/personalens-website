@@ -95,7 +95,7 @@
    "name": "¿Cómo cancelo mi suscripción?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Escribe a fabrice@chemreset.com desde el correo con el que pagaste. Detenemos la próxima renovación y mantienes el acceso hasta el final del periodo pagado."
+    "text": "Escríbenos (https://persona-lens.com/es/support.html) desde el correo con el que pagaste. Detenemos la próxima renovación y mantienes el acceso hasta el final del periodo pagado."
    }
   },
   {
@@ -103,7 +103,7 @@
    "name": "¿Cómo pido un reembolso?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Escribe a fabrice@chemreset.com con el correo con el que pagaste y qué falló. El reembolso se hace por Stripe a la tarjeta que usaste."
+    "text": "Escríbenos (https://persona-lens.com/es/support.html) con el correo con el que pagaste y qué falló. El reembolso se hace por Stripe a la tarjeta que usaste."
    }
   },
   {
@@ -176,14 +176,44 @@
     <h2>¿Cómo restauro una compra?</h2>
     <p>En la app, toca Restaurar una compra y escribe el correo con el que pagaste. Lo comprobamos y restauramos tu acceso, normalmente en un día.</p>
     <h2>¿Cómo cancelo mi suscripción?</h2>
-    <p>Escribe a <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a> desde el correo con el que pagaste. Detenemos la próxima renovación y mantienes el acceso hasta el final del periodo pagado.</p>
+    <p><a href="#contact">Escríbenos</a> desde el correo con el que pagaste. Detenemos la próxima renovación y mantienes el acceso hasta el final del periodo pagado.</p>
     <h2>¿Cómo pido un reembolso?</h2>
-    <p>Escribe a <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a> con el correo con el que pagaste y qué falló. El reembolso se hace por Stripe a la tarjeta que usaste.</p>
+    <p><a href="#contact">Escríbenos</a> con el correo con el que pagaste y qué falló. El reembolso se hace por Stripe a la tarjeta que usaste.</p>
     <h2>La lectura ha fallado. ¿Qué hago?</h2>
     <p>Una lectura que falla no se descuenta. Inténtalo de nuevo tras un minuto, o pega el texto en lugar del archivo. Si sigue fallando, dinos qué lente y qué formato usaste.</p>
     <h2>¿Puedo leer un chat con otra persona?</h2>
     <p>Usa solo conversaciones que tengas derecho a compartir, y nunca para controlar o exponer a nadie. Una lectura no es un diagnóstico.</p>
-    <p style="margin-top:28px"><strong>¿Sigues atascado? Escribe a <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a>.</strong></p>
+    <!-- contact:start -->
+    <h2 id="contact" style="scroll-margin-top:90px">Escríbenos</h2>
+    <form id="contactForm" novalidate>
+      <label for="cEmail" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">Tu correo</label>
+      <input id="cEmail" type="email" autocomplete="email" maxlength="254" placeholder="tu@ejemplo.com" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit">
+      <label for="cTopic" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">¿De qué se trata?</label>
+      <select id="cTopic" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit"><option value="reading">Una lectura falló</option><option value="purchase">Compra o restauración</option><option value="cancel">Cancelar mi suscripción</option><option value="refund">Reembolso</option><option value="privacy">Privacidad o eliminación</option><option value="press">Prensa</option><option value="other">Otra cosa</option></select>
+      <label for="cMsg" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">Tu mensaje</label>
+      <textarea id="cMsg" rows="6" maxlength="4000" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit"></textarea>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input id="cWeb" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-primary" id="cBtn" type="submit" style="margin-top:14px;border:0;cursor:pointer">Enviar</button>
+      <p id="cOut" role="status" style="margin:12px 0 0;font-weight:600"></p>
+      <p style="font-size:14px;color:var(--text-3)">Respondemos por correo, normalmente en un día. Para cancelar o pedir un reembolso, usa el correo con el que pagaste.</p>
+    </form>
+    <script>
+    (function(){
+      var T={"s": "Enviando…", "ok": "Mensaje enviado. Te responderemos por correo.", "bad": "Escribe un correo válido.", "short": "Escribe unas palabras para que podamos ayudarte.", "lim": "Demasiados mensajes hoy. Inténtalo de nuevo mañana.", "err": "No se pudo enviar el mensaje. Comprueba tu conexión e inténtalo de nuevo.", "b": "Enviar"}, $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search);
+      if(q.get("topic")) $("cTopic").value=q.get("topic");
+      var ref=(q.get("ref")||"").replace(/[^a-f0-9]/g,"").slice(0,32);
+      $("contactForm").addEventListener("submit",function(e){
+        e.preventDefault(); var o=$("cOut"), em=$("cEmail").value.trim(), m=$("cMsg").value.trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){o.textContent=T.bad;$("cEmail").focus();return}
+        if(m.length<5){o.textContent=T.short;$("cMsg").focus();return}
+        $("cBtn").disabled=true; o.textContent=T.s;
+        fetch("https://personalens-api.personalens.workers.dev/web/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,topic:$("cTopic").value,message:m,lang:"es",ref:ref,website:$("cWeb").value})})
+        .then(function(r){ if(r.ok){o.textContent=T.ok;$("cMsg").value=""} else o.textContent=r.status===429?T.lim:r.status===400?T.bad:T.err })
+        .catch(function(){o.textContent=T.err}).then(function(){$("cBtn").disabled=false});
+      });
+    })();
+    </script>
+    <!-- contact:end -->
   </div>
 </main>
 

@@ -29,4 +29,4 @@ Persona Lens pertenece a la tercera categoría de aplicaciones de personalidad: 
 Las conversaciones no se almacenan, no se usan para entrenar modelos, no se comparten.
 
 ## Contacto
-fabrice@chemreset.com
+https://persona-lens.com/es/support.html

@@ -95,7 +95,7 @@
    "name": "How do I cancel my subscription?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Write to fabrice@chemreset.com from the email you paid with. We stop the next renewal, and you keep access until the end of the paid period."
+    "text": "Write to us (https://persona-lens.com/support.html) from the email you paid with. We stop the next renewal, and you keep access until the end of the paid period."
    }
   },
   {
@@ -103,7 +103,7 @@
    "name": "How do I get a refund?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Write to fabrice@chemreset.com with the email you paid with and what went wrong. Refunds go back through Stripe to the card you used."
+    "text": "Write to us (https://persona-lens.com/support.html) with the email you paid with and what went wrong. Refunds go back through Stripe to the card you used."
    }
   },
   {
@@ -176,14 +176,44 @@
     <h2>How do I restore a purchase?</h2>
     <p>In the app, tap Restore a purchase and enter the email you paid with. We check it and restore your access, usually within a day.</p>
     <h2>How do I cancel my subscription?</h2>
-    <p>Write to <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a> from the email you paid with. We stop the next renewal, and you keep access until the end of the paid period.</p>
+    <p><a href="#contact">Write to us</a> from the email you paid with. We stop the next renewal, and you keep access until the end of the paid period.</p>
     <h2>How do I get a refund?</h2>
-    <p>Write to <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a> with the email you paid with and what went wrong. Refunds go back through Stripe to the card you used.</p>
+    <p><a href="#contact">Write to us</a> with the email you paid with and what went wrong. Refunds go back through Stripe to the card you used.</p>
     <h2>The reading failed. What now?</h2>
     <p>A reading that fails is not counted. Try again after a minute, or paste the text instead of the file. If it keeps failing, tell us which lens and which format you used.</p>
     <h2>Can I read a chat with someone else in it?</h2>
     <p>Only use conversations you have the right to share, and never to control or expose anyone. A reading is not a diagnosis.</p>
-    <p style="margin-top:28px"><strong>Still stuck? Write to <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a>.</strong></p>
+    <!-- contact:start -->
+    <h2 id="contact" style="scroll-margin-top:90px">Write to us</h2>
+    <form id="contactForm" novalidate>
+      <label for="cEmail" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">Your email</label>
+      <input id="cEmail" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit">
+      <label for="cTopic" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">What is it about?</label>
+      <select id="cTopic" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit"><option value="reading">A reading failed</option><option value="purchase">Purchase or restore</option><option value="cancel">Cancel my subscription</option><option value="refund">Refund</option><option value="privacy">Privacy or deletion</option><option value="press">Press</option><option value="other">Something else</option></select>
+      <label for="cMsg" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">Your message</label>
+      <textarea id="cMsg" rows="6" maxlength="4000" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit"></textarea>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input id="cWeb" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-primary" id="cBtn" type="submit" style="margin-top:14px;border:0;cursor:pointer">Send</button>
+      <p id="cOut" role="status" style="margin:12px 0 0;font-weight:600"></p>
+      <p style="font-size:14px;color:var(--text-3)">We answer by email, usually within a day. To cancel or get a refund, use the email you paid with.</p>
+    </form>
+    <script>
+    (function(){
+      var T={"s": "Sending…", "ok": "Message sent. We will answer by email.", "bad": "Please enter a valid email address.", "short": "Please write a few words so we can help.", "lim": "Too many messages today. Please try again tomorrow.", "err": "The message could not be sent. Check your connection and try again.", "b": "Send"}, $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search);
+      if(q.get("topic")) $("cTopic").value=q.get("topic");
+      var ref=(q.get("ref")||"").replace(/[^a-f0-9]/g,"").slice(0,32);
+      $("contactForm").addEventListener("submit",function(e){
+        e.preventDefault(); var o=$("cOut"), em=$("cEmail").value.trim(), m=$("cMsg").value.trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){o.textContent=T.bad;$("cEmail").focus();return}
+        if(m.length<5){o.textContent=T.short;$("cMsg").focus();return}
+        $("cBtn").disabled=true; o.textContent=T.s;
+        fetch("https://personalens-api.personalens.workers.dev/web/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,topic:$("cTopic").value,message:m,lang:"en",ref:ref,website:$("cWeb").value})})
+        .then(function(r){ if(r.ok){o.textContent=T.ok;$("cMsg").value=""} else o.textContent=r.status===429?T.lim:r.status===400?T.bad:T.err })
+        .catch(function(){o.textContent=T.err}).then(function(){$("cBtn").disabled=false});
+      });
+    })();
+    </script>
+    <!-- contact:end -->
   </div>
 </main>
 

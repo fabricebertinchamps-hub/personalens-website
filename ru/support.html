@@ -95,7 +95,7 @@
    "name": "Как отменить подписку?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Напишите на fabrice@chemreset.com с почты, указанной при оплате. Мы остановим следующее продление, а доступ сохранится до конца оплаченного периода."
+    "text": "Напишите нам (https://persona-lens.com/ru/support.html) с почты, указанной при оплате. Мы остановим следующее продление, а доступ сохранится до конца оплаченного периода."
    }
   },
   {
@@ -103,7 +103,7 @@
    "name": "Как вернуть деньги?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Напишите на fabrice@chemreset.com: укажите почту при оплате и что пошло не так. Возврат придёт через Stripe на ту же карту."
+    "text": "Напишите нам (https://persona-lens.com/ru/support.html): укажите почту при оплате и что пошло не так. Возврат придёт через Stripe на ту же карту."
    }
   },
   {
@@ -176,14 +176,44 @@
     <h2>Как восстановить покупку?</h2>
     <p>В приложении нажмите «Восстановить покупку» и укажите почту, с которой платили. Мы проверим и вернём доступ, обычно в течение суток.</p>
     <h2>Как отменить подписку?</h2>
-    <p>Напишите на <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a> с почты, указанной при оплате. Мы остановим следующее продление, а доступ сохранится до конца оплаченного периода.</p>
+    <p><a href="#contact">Напишите нам</a> с почты, указанной при оплате. Мы остановим следующее продление, а доступ сохранится до конца оплаченного периода.</p>
     <h2>Как вернуть деньги?</h2>
-    <p>Напишите на <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a>: укажите почту при оплате и что пошло не так. Возврат придёт через Stripe на ту же карту.</p>
+    <p><a href="#contact">Напишите нам</a>: укажите почту при оплате и что пошло не так. Возврат придёт через Stripe на ту же карту.</p>
     <h2>Разбор не получился. Что делать?</h2>
     <p>Неудавшийся разбор не списывается. Попробуйте через минуту или вставьте текст вместо файла. Если не помогает, напишите, какую линзу и какой формат вы использовали.</p>
     <h2>Можно ли разбирать чат с другим человеком?</h2>
     <p>Используйте только те переписки, которыми вправе делиться, и никогда не для контроля или разоблачения. Разбор не является диагнозом.</p>
-    <p style="margin-top:28px"><strong>Не помогло? Напишите на <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a>.</strong></p>
+    <!-- contact:start -->
+    <h2 id="contact" style="scroll-margin-top:90px">Напишите нам</h2>
+    <form id="contactForm" novalidate>
+      <label for="cEmail" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">Ваша почта</label>
+      <input id="cEmail" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit">
+      <label for="cTopic" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">О чём вопрос?</label>
+      <select id="cTopic" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit"><option value="reading">Разбор не получился</option><option value="purchase">Покупка или восстановление</option><option value="cancel">Отменить подписку</option><option value="refund">Возврат денег</option><option value="privacy">Приватность или удаление</option><option value="press">Пресса</option><option value="other">Другое</option></select>
+      <label for="cMsg" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">Ваше сообщение</label>
+      <textarea id="cMsg" rows="6" maxlength="4000" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit"></textarea>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input id="cWeb" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-primary" id="cBtn" type="submit" style="margin-top:14px;border:0;cursor:pointer">Отправить</button>
+      <p id="cOut" role="status" style="margin:12px 0 0;font-weight:600"></p>
+      <p style="font-size:14px;color:var(--text-3)">Отвечаем по почте, обычно в течение суток. Для отмены или возврата укажите почту, с которой платили.</p>
+    </form>
+    <script>
+    (function(){
+      var T={"s": "Отправляем…", "ok": "Сообщение отправлено. Мы ответим по почте.", "bad": "Укажите правильный адрес почты.", "short": "Напишите несколько слов, чтобы мы могли помочь.", "lim": "Слишком много сообщений сегодня. Попробуйте завтра.", "err": "Не удалось отправить. Проверьте подключение и попробуйте снова.", "b": "Отправить"}, $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search);
+      if(q.get("topic")) $("cTopic").value=q.get("topic");
+      var ref=(q.get("ref")||"").replace(/[^a-f0-9]/g,"").slice(0,32);
+      $("contactForm").addEventListener("submit",function(e){
+        e.preventDefault(); var o=$("cOut"), em=$("cEmail").value.trim(), m=$("cMsg").value.trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){o.textContent=T.bad;$("cEmail").focus();return}
+        if(m.length<5){o.textContent=T.short;$("cMsg").focus();return}
+        $("cBtn").disabled=true; o.textContent=T.s;
+        fetch("https://personalens-api.personalens.workers.dev/web/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,topic:$("cTopic").value,message:m,lang:"ru",ref:ref,website:$("cWeb").value})})
+        .then(function(r){ if(r.ok){o.textContent=T.ok;$("cMsg").value=""} else o.textContent=r.status===429?T.lim:r.status===400?T.bad:T.err })
+        .catch(function(){o.textContent=T.err}).then(function(){$("cBtn").disabled=false});
+      });
+    })();
+    </script>
+    <!-- contact:end -->
   </div>
 </main>
 

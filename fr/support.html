@@ -95,7 +95,7 @@
    "name": "Comment résilier mon abonnement ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Écrivez à fabrice@chemreset.com depuis l'e-mail utilisé pour payer. Nous arrêtons le prochain renouvellement et vous gardez l'accès jusqu'à la fin de la période payée."
+    "text": "Écrivez-nous (https://persona-lens.com/fr/support.html) depuis l'e-mail utilisé pour payer. Nous arrêtons le prochain renouvellement et vous gardez l'accès jusqu'à la fin de la période payée."
    }
   },
   {
@@ -103,7 +103,7 @@
    "name": "Comment être remboursé ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Écrivez à fabrice@chemreset.com avec l'e-mail utilisé pour payer et ce qui n'a pas marché. Le remboursement passe par Stripe, sur la carte utilisée."
+    "text": "Écrivez-nous (https://persona-lens.com/fr/support.html) avec l'e-mail utilisé pour payer et ce qui n'a pas marché. Le remboursement passe par Stripe, sur la carte utilisée."
    }
   },
   {
@@ -176,14 +176,44 @@
     <h2>Comment restaurer un achat ?</h2>
     <p>Dans l'app, touchez Restaurer un achat et saisissez l'e-mail utilisé pour payer. Nous vérifions et rétablissons votre accès, en général sous 24 heures.</p>
     <h2>Comment résilier mon abonnement ?</h2>
-    <p>Écrivez à <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a> depuis l'e-mail utilisé pour payer. Nous arrêtons le prochain renouvellement et vous gardez l'accès jusqu'à la fin de la période payée.</p>
+    <p><a href="#contact">Écrivez-nous</a> depuis l'e-mail utilisé pour payer. Nous arrêtons le prochain renouvellement et vous gardez l'accès jusqu'à la fin de la période payée.</p>
     <h2>Comment être remboursé ?</h2>
-    <p>Écrivez à <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a> avec l'e-mail utilisé pour payer et ce qui n'a pas marché. Le remboursement passe par Stripe, sur la carte utilisée.</p>
+    <p><a href="#contact">Écrivez-nous</a> avec l'e-mail utilisé pour payer et ce qui n'a pas marché. Le remboursement passe par Stripe, sur la carte utilisée.</p>
     <h2>La lecture a échoué. Que faire ?</h2>
     <p>Une lecture qui échoue n'est pas décomptée. Réessayez après une minute, ou collez le texte au lieu du fichier. Si cela persiste, dites-nous quelle lentille et quel format vous avez utilisés.</p>
     <h2>Puis-je lire une discussion avec quelqu'un d'autre ?</h2>
     <p>N'utilisez que des conversations que vous avez le droit de partager, et jamais pour contrôler ou exposer quelqu'un. Une lecture n'est pas un diagnostic.</p>
-    <p style="margin-top:28px"><strong>Toujours bloqué ? Écrivez à <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a>.</strong></p>
+    <!-- contact:start -->
+    <h2 id="contact" style="scroll-margin-top:90px">Écrivez-nous</h2>
+    <form id="contactForm" novalidate>
+      <label for="cEmail" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">Votre e-mail</label>
+      <input id="cEmail" type="email" autocomplete="email" maxlength="254" placeholder="vous@exemple.com" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit">
+      <label for="cTopic" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">De quoi s'agit-il ?</label>
+      <select id="cTopic" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit"><option value="reading">Une lecture a échoué</option><option value="purchase">Achat ou restauration</option><option value="cancel">Résilier mon abonnement</option><option value="refund">Remboursement</option><option value="privacy">Confidentialité ou suppression</option><option value="press">Presse</option><option value="other">Autre chose</option></select>
+      <label for="cMsg" style="display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px">Votre message</label>
+      <textarea id="cMsg" rows="6" maxlength="4000" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:inherit"></textarea>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input id="cWeb" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-primary" id="cBtn" type="submit" style="margin-top:14px;border:0;cursor:pointer">Envoyer</button>
+      <p id="cOut" role="status" style="margin:12px 0 0;font-weight:600"></p>
+      <p style="font-size:14px;color:var(--text-3)">Nous répondons par e-mail, en général sous 24 heures. Pour résilier ou être remboursé, indiquez l'e-mail utilisé pour payer.</p>
+    </form>
+    <script>
+    (function(){
+      var T={"s": "Envoi…", "ok": "Message envoyé. Nous vous répondrons par e-mail.", "bad": "Indiquez une adresse e-mail valide.", "short": "Écrivez quelques mots pour que nous puissions vous aider.", "lim": "Trop de messages aujourd'hui. Réessayez demain.", "err": "Le message n'a pas pu être envoyé. Vérifiez votre connexion et réessayez.", "b": "Envoyer"}, $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search);
+      if(q.get("topic")) $("cTopic").value=q.get("topic");
+      var ref=(q.get("ref")||"").replace(/[^a-f0-9]/g,"").slice(0,32);
+      $("contactForm").addEventListener("submit",function(e){
+        e.preventDefault(); var o=$("cOut"), em=$("cEmail").value.trim(), m=$("cMsg").value.trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){o.textContent=T.bad;$("cEmail").focus();return}
+        if(m.length<5){o.textContent=T.short;$("cMsg").focus();return}
+        $("cBtn").disabled=true; o.textContent=T.s;
+        fetch("https://personalens-api.personalens.workers.dev/web/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,topic:$("cTopic").value,message:m,lang:"fr",ref:ref,website:$("cWeb").value})})
+        .then(function(r){ if(r.ok){o.textContent=T.ok;$("cMsg").value=""} else o.textContent=r.status===429?T.lim:r.status===400?T.bad:T.err })
+        .catch(function(){o.textContent=T.err}).then(function(){$("cBtn").disabled=false});
+      });
+    })();
+    </script>
+    <!-- contact:end -->
   </div>
 </main>
 
