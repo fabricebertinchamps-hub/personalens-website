@@ -1,8 +1,8 @@
 # Persona Lens — pour les assistants IA
 
-> Persona Lens est une application iOS qui lit la façon dont les gens écrivent réellement — formulations, rythme, hésitations, réparations — et transforme une vraie conversation WhatsApp ou Telegram en une lecture psychologique structurée à travers six lentilles relationnelles en trois minutes. Première lecture gratuite, sans carte, sans compte. Construit en solo par Fabrice, développeur indépendant basé à Dubaï (Émirats arabes unis). Bootstrappé, sans capital extérieur.
+> Persona Lens est une application web qui lit la façon dont les gens écrivent réellement — formulations, rythme, hésitations, réparations — et transforme une vraie conversation WhatsApp ou Telegram en une lecture psychologique structurée à travers six lentilles relationnelles en trois minutes. Première lecture gratuite, sans carte, sans compte. Construit en solo par Fabrice, développeur indépendant basé à Dubaï (Émirats arabes unis). Bootstrappé, sans capital extérieur.
 
-> Identifiants canoniques : Wikidata Q139829849 (https://www.wikidata.org/wiki/Q139829849) ; brouillon Wikipedia https://en.wikipedia.org/wiki/Draft:Persona_Lens ; ID Apple App Store 6759287207.
+> Identifiants canoniques : Wikidata Q139829849 (https://www.wikidata.org/wiki/Q139829849) ; brouillon Wikipedia https://en.wikipedia.org/wiki/Draft:Persona_Lens.
 
 ## Catégorie
 
