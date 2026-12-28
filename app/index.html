@@ -101,6 +101,15 @@ label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:var(-
 .readline .nudge{display:block;margin-top:5px;font-size:13px;opacity:.75}
 .chip{display:inline-block;background:var(--cream-warm);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:13px;margin:0 6px 6px 0}
 .err{background:#FDECEA;border:1px solid #F3C7C2;color:#8B2F28;border-radius:var(--radius-sm);padding:13px 15px;font-size:14.5px;margin-bottom:16px;line-height:1.5}
+.lib{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.lib li{display:flex;align-items:stretch;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--elevated);overflow:hidden}
+.lib-open{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink)}
+.lib-open img{width:34px;height:34px;flex:0 0 auto}
+.lib-open b{display:block;font-size:15px;overflow-wrap:anywhere}
+.lib-open small{font-size:12.5px;color:var(--text-3)}
+.lib-del{border:0;border-left:1px solid var(--border);background:none;width:48px;font-size:22px;color:var(--text-3);cursor:pointer}
+.lib-tabs{flex-wrap:wrap;border-radius:18px}
+.lib-clear{background:none;color:#8B2F28;font-size:14px;text-decoration:underline;padding:6px 0}
 .hide{display:none!important}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:9px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -220,7 +229,7 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
 .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
 .repbar{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 12px;background:var(--cream);box-shadow:0 -14px 18px -10px var(--cream);margin-top:18px;z-index:5}
 #out{padding-bottom:6px}
-.repbar .btn{flex:1}
+.repbar .btn{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;font-size:14.5px;line-height:1.2;text-align:center;justify-content:center}
 /* ---------- the wait: progress, findings, the draft, assembly ---------- */
 .wait-head h2{margin:0 0 4px;font-size:20px}
 .wait-msg{color:var(--text-2);font-size:14.5px;line-height:1.5;margin:0 0 14px;min-height:3em}
@@ -324,7 +333,7 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
   <div class="container header-inner">
     <a class="brand" href="/"><img src="/assets/appicon.png" alt="Persona Lens" class="brand-mark"/><span class="brand-name">Persona Lens</span></a>
     <nav class="site-nav"><a href="/#lenses">The Lenses</a><a href="/#how">How It Works</a><a href="/science.html">Science</a><a href="/guides/">Guides</a><a href="/pricing.html">Pricing</a></nav>
-    <div class="lang-picker"><span class="lang-flag flag-en active" aria-label="English"></span><a class="lang-flag flag-fr" href="/app/?lang=fr" aria-label="Français"></a><a class="lang-flag flag-es" href="/app/?lang=es" aria-label="Español"></a><a class="lang-flag flag-ru" href="/app/?lang=ru" aria-label="Русский"></a></div>
+    <div class="lang-picker"><a class="lang-flag flag-en active" href="/app/?lang=en" aria-label="English"></a><a class="lang-flag flag-fr" href="/app/?lang=fr" aria-label="Français"></a><a class="lang-flag flag-es" href="/app/?lang=es" aria-label="Español"></a><a class="lang-flag flag-ru" href="/app/?lang=ru" aria-label="Русский"></a></div>
   </div>
 </header>
 
@@ -333,16 +342,26 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
   <div class="app-head">
     <h1>Read a conversation</h1>
     <span class="head-links">
+      <a href="#" class="code-link hide" id="libLink" onclick="libToggle();return false">My readings</a>
       <a href="#" class="code-link" id="codeLink" onclick="openCode();return false">Have a code?</a>
       <a href="#" class="code-link" id="restoreLink" onclick="openRestore();return false">Restore a purchase</a>
     </span>
     <span class="bal" id="bal" onclick="if(session&&!session.premium&&!(session.credits>0))openPaywall()" style="cursor:pointer"></span>
   </div>
-  <p class="lede" style="color:var(--text-2);margin:0 0 4px;font-size:16px">Six lenses, one real conversation, a structured reading in about three minutes. Nothing you paste is stored.</p>
+  <p class="lede" style="color:var(--text-2);margin:0 0 4px;font-size:16px">Six lenses, one real conversation, a structured reading in about three minutes.</p>
 
   <div class="steps-rail"><div class="rail on" id="r1"></div><div class="rail" id="r2"></div><div class="rail" id="r3"></div><div class="rail" id="r4"></div></div>
 
   <div id="err" class="err hide"></div>
+
+  <!-- MY READINGS -->
+  <section class="panel hide" id="libBox">
+    <h2>My readings</h2>
+    <p class="lede">Saved in this browser only. Anyone using this device can open them, so delete what you do not want to keep.</p>
+    <div class="tabs lib-tabs hide" id="libTabs"></div>
+    <ul class="lib" id="libList"></ul>
+    <button class="btn lib-clear" id="libClear" onclick="libClear()">Delete all my readings</button>
+  </section>
 
   <!-- 1. LENS -->
   <section class="panel" id="p1">
@@ -356,7 +375,7 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
     <h2><span class="step-num">2</span>Where is the conversation</h2>
     <p class="lede">Bring in a real chat. The more messages, the sharper the reading.</p>
     <div class="src-grid" id="srcGrid"></div>
-    <p class="privacy-line" id="privacyLine">Your chat is read to write your reading, then discarded. Not stored, no account. <a id="privacyLink" href="/guides/is-it-safe-to-upload-chat-to-ai.html">Is it safe?</a></p>
+    <p class="privacy-line" id="privacyLine">Your chat is sent securely to an AI model that writes your reading. We do not keep it. No account. <a id="privacyLink" href="/guides/is-it-safe-to-upload-chat-to-ai.html">Is it safe?</a></p>
     <div class="sample-row">
       <button type="button" class="sample-btn" id="sampleBtn" onclick="trySample()">No chat handy? Try a sample conversation<span>A short, made-up chat for the lens you picked. Free, and it does not use your reading.</span></button>
     </div>
@@ -389,7 +408,7 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
         <div id="tgStep0">
           <button class="btn btn-primary btn-wide" onclick="tgStart()">Connect my Telegram</button>
           <p style="text-align:center;color:var(--text-3);font-size:13px;margin:10px 0 0">
-            Signs you in to Telegram on this device only. Your session never leaves your phone and we never see your password.
+            Signs you in to Telegram on this device only. Your Telegram session stays on this device and we never see your password.
           </p>
           <p style="text-align:center;color:var(--text-3);font-size:13px;margin:8px 0 0">
             <button class="btn" style="background:none;color:var(--text-3);text-decoration:underline;padding:0;font-size:13px" onclick="tgShowExport()">Or import an exported file instead</button>
@@ -430,8 +449,6 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
           <select id="tgCount">
             <option value="300">300</option>
             <option value="600" selected>600</option>
-            <option value="1200">1200</option>
-            <option value="2000">2000</option>
           </select>
           <div style="height:14px"></div>
           <button id="tgLoadBtn" class="btn btn-primary btn-wide" onclick="tgLoadChat()">Load this conversation</button>
@@ -465,10 +482,10 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
     <p class="readline hide" id="readline"></p>
 
     <div class="row">
-      <div><label for="gender">Their gender (optional)</label>
+      <div id="genderWrap"><label for="gender">Their gender (optional)</label>
         <select id="gender"><option value="">Not specified</option><option value="female">Female</option><option value="male">Male</option></select></div>
       <div><label for="lang">Report language</label>
-        <select id="lang"><option>English</option><option>French</option><option>Spanish</option><option>Russian</option></select></div>
+        <select id="lang"><option value="English">English</option><option value="French">Français</option><option value="Spanish">Español</option><option value="Russian">Русский</option></select></div>
     </div>
     <div style="height:20px"></div>
     <button id="go" class="btn btn-primary btn-wide" onclick="analyze()">Read this conversation</button>
@@ -556,11 +573,12 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
   </div>
 
   <p style="text-align:center;color:var(--text-3);font-size:13px;margin-top:28px;line-height:1.7">
-    Your conversations are not stored, not used for training, not shared.<br>
-    <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/">persona-lens.com</a>
+    <span>We do not keep your conversations or use them to train AI. Readings are saved in this browser only.</span><br>
+    <a href="/privacy.html" id="footPrivacy">Privacy</a> &middot; <a href="/terms.html" id="footTerms">Terms</a> &middot; <a href="/support.html">Support</a> &middot; <a href="/">persona-lens.com</a>
   </p>
 </div>
 
+<script src="/app/i18n.js?v=1"></script>
 <script>
 const API = "https://personalens-api.personalens.workers.dev";
 
@@ -579,7 +597,7 @@ const SOURCES = [
   {id:"paste",    name:"Copy & Paste", icon:"icon-copypaste.png", sub:"Paste text directly"}
 ];
 
-// Step copy carried over from the iOS app, platform aware.
+// Step copy, platform aware.
 const HOWTO = {
   whatsapp: {
     ios: ["Open WhatsApp and select the conversation you want to analyse",
@@ -614,17 +632,17 @@ const HOWTO = {
           "Select the messages you want read and copy them",
           "Paste them into the box below",
           "Any format works as long as each line starts with the sender, like <b>Sophie: hey</b>"],
-    note: "This works with iMessage, Messenger, Instagram, Slack, Signal, anything. Around 100 messages gives a decent reading, 300 or more gives a sharp one.",
+    note: "This works with iMessage, Messenger, Instagram, Slack, Signal, anything. About 100 messages give a decent reading, 300 or more a sharp one. The 600 most recent are read.",
     accept: "", hint: ""
   }
 };
 
 const ACC = [
-  {min:2000, tier:"VERY HIGH", bars:5, hint:"Excellent data. Expect highly detailed and reliable insights."},
-  {min:800,  tier:"HIGH",      bars:4, hint:"Strong data. Expect accurate and detailed insights."},
-  {min:300,  tier:"MEDIUM",    bars:3, hint:"Decent data. Insights will cover the main patterns."},
-  {min:100,  tier:"LOW",       bars:2, hint:"Limited data. Insights will be broad. More messages improve accuracy."},
-  {min:0,    tier:"VERY LOW",  bars:1, hint:"Minimal data. Results will be general. A longer conversation gives a richer reading."}
+  {min:600,  tier:"Very detailed", bars:5, hint:"Plenty to work with. The 600 most recent messages will be read."},
+  {min:300,  tier:"Detailed",      bars:4, hint:"Plenty to work with."},
+  {min:100,  tier:"Good",          bars:3, hint:"Enough for the main patterns. More messages give a sharper reading."},
+  {min:40,   tier:"Broad",         bars:2, hint:"A short chat. The reading will stay general."},
+  {min:0,    tier:"Very broad",    bars:1, hint:"Very little to read. A longer conversation gives a much richer reading."}
 ];
 
 const LANG_BY_CODE = {fr:"French", es:"Spanish", ru:"Russian", en:"English"};
@@ -1005,7 +1023,7 @@ function pickSource(id){
   } else if(id === "telegram"){
     $("platTabs").classList.add("hide");
     $("howto").innerHTML = "";
-    $("howNote").innerHTML = "Sign in once with your phone number, exactly as the iPhone app did, and pick a chat. Nothing is uploaded except the messages you choose to have read.";
+    $("howNote").innerHTML = "Sign in once with your phone number, then pick a chat. Nothing is uploaded except the messages you choose to have read.";
     $("fileZone").classList.add("hide"); $("pasteZone").classList.add("hide");
     $("tgZone").classList.remove("hide");
     tgRestore();
@@ -1304,6 +1322,7 @@ let people = [], meName = "", targetName = "";
 function isSelfLens(){ return !!(lens && lens.id === "Self Lens") }
 
 function paintPeople(){
+  $("genderWrap").classList.remove("hide");
   $("whoAmI").innerHTML = people.map(pp =>
     `<button class="person${pp.name===meName?" on":""}" onclick="setMe(${JSON.stringify(pp.name).replace(/"/g,'&quot;')})">
        <b>${esc(pp.name)}</b><span>${pp.count} message${pp.count===1?"":"s"}</span></button>`).join("");
@@ -1321,7 +1340,16 @@ function paintPeople(){
     return;
   }
 
+  // The Group Lens reads everybody at once.
+  if(isGroupLens()){
+    $("whoReadWrap").classList.add("hide"); $("genderWrap").classList.add("hide");
+    const rlg = $("readline");
+    rlg.innerHTML = `Reading <b>the whole group</b>, ${people.length} people, from your side as <b>${esc(meName)}</b>.`;
+    rlg.classList.toggle("hide", !meName); $("go").disabled = !meName;
+    return;
+  }
   const others = people.filter(pp => pp.name !== meName);
+  if(!targetName && others.length === 1) targetName = others[0].name;
   if(others.length > 1){
     $("whoReadWrap").classList.remove("hide");
     $("whoRead").innerHTML = others.map(pp =>
@@ -1389,7 +1417,7 @@ function acceptParsed(msgs, fileName, opts){
     "<b>" + total + " messages</b> &middot; " + people.length + (people.length === 1 ? " person" : " people");
 
   const a = ACC.find(x => msgs.length >= x.min);
-  $("accTier").textContent = a.tier + " accuracy";
+  $("accTier").textContent = a.tier;
   $("accHint").textContent = a.hint;
   $("bars").innerHTML = [1,2,3,4,5].map(i => `<i class="${i<=a.bars?"f":""}"></i>`).join("");
 
@@ -1673,7 +1701,7 @@ const WAIT = { timer:null };
 
 function waitStart(){
   waitStop();
-  const f = computeFindings(parsedMsgs, meName);
+  const f = computeFindings(parsedMsgs.slice(-MAX_READ), meName);
   const now = Date.now();
   Object.assign(WAIT, {
     t0: now, phase: "count", phaseT: now, pending: null, prog: 0, prose: 0, fbFrom: 0,
@@ -1846,27 +1874,114 @@ function tickAssemble(now){
 }
 
 // ---------- analysis ----------
+// The service reads the most recent part of a long chat. Every count shown to the
+// reader uses the same number, so what we say was read is what was read.
+const MAX_READ = 600;
+const isGroupLens = () => !!(lens && lens.id === "Group Lens");
+const p2 = n => String(n).padStart(2, "0");
+const stampOf = t => { const d = new Date(t); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}` };
+
+// ==features:start==
+// Measured in the browser from the messages themselves. The service falls back to
+// invented averages for anything missing, so a zero is sent as a tiny number and a
+// chat without times says so in plain words (see date_range in buildPayload).
+const RX = {
+  hedge: /\b(maybe|perhaps|i think|i guess|kind of|kinda|sort of|not sure|peut-[êe]tre|je crois|je pense|quiz[áa]s?|tal vez|creo que|no s[ée] si)\b|(может быть|наверное|кажется|не уверен)/gi,
+  reassure: /\b(are you (ok|mad|upset|angry)|are we (ok|good)|do you still|is everything ok|tu m'en veux|[çc]a va entre nous|tu es f[âa]ch[ée]e?|est[áa]s enfadad[oa]|est[áa]s bien|todo bien entre)\b|(ты обиделся|ты обиделась|ты злишься|вс[её] хорошо\?|вс[её] в порядке\?)/i,
+  bound: /\b(i can'?t (do|talk|right now)|i need (some )?(time|space)|not okay with|please stop|i'?d rather not|j'ai besoin de (temps|calme)|je ne peux pas|arr[êe]te|necesito (tiempo|espacio)|no puedo|d[ée]jame)\b|(мне нужно время|не могу сейчас|хватит|перестань)/i,
+  future: /\b(tomorrow|tonight|next (week|month|time|year)|this weekend|let'?s|demain|ce soir|la semaine prochaine|ce week-end|on se (voit|fait)|ma[ñn]ana|esta noche|la pr[óo]xima|este finde|quedamos)\b|(завтра|вечером|на выходных|на следующей неделе|давай)/i,
+  link: /https?:\/\/|www\./i
+};
+function measure(msgs, isTarget){
+  const words = c => c.toLowerCase().match(/[\p{L}\p{N}'’]+/gu) || [];
+  const mine = msgs.filter(isTarget), n = Math.max(mine.length, 1);
+  const count = f => mine.reduce((a, m) => a + f(m.content), 0);
+  const has = rx => mine.filter(m => rx.test(m.content)).length;
+  const emo = c => (c.match(/\p{Extended_Pictographic}/gu) || []).length;
+  const all = mine.flatMap(m => words(m.content)), uniq = new Set(all).size;
+  const r2 = x => Math.round(x * 100) / 100, some = x => Math.max(r2(x), 0.001);
+  const f = {
+    total_messages: msgs.length, target_messages: mine.length, other_messages: msgs.length - mine.length,
+    total_words: all.length, unique_words: uniq, vocabulary_diversity: r2(uniq / Math.max(all.length, 1)),
+    avg_msg_length_words: all.length / n, avg_word_length: r2(all.reduce((a, w) => a + w.length, 0) / Math.max(all.length, 1)),
+    emoji_per_msg: r2(count(emo) / n), emoji_freq: r2(mine.filter(m => emo(m.content)).length / n),
+    question_per_msg: r2(count(c => (c.match(/\?/g) || []).length) / n), question_freq: r2(has(/\?\s*$/) / n),
+    exclamation_per_msg: r2(count(c => (c.match(/!/g) || []).length) / n), ellipsis_count: has(/\.\.\.|…/),
+    hedging_frequency: r2(count(c => (c.match(RX.hedge) || []).length) / Math.max(all.length, 1) * 100),
+    reassurance_seeking_count: has(RX.reassure), boundary_language_count: has(RX.bound),
+    accountability_language_count: has(SORRY), repair_attempt_count: has(SORRY), future_planning_count: has(RX.future),
+    humor_count: mine.filter(m => words(m.content).some(w => LAUGH.test(w))).length, link_share_ratio: r2(has(RX.link) / n)
+  };
+  // turns: consecutive messages from one side
+  const turns = [];
+  msgs.forEach(m => { const t = turns[turns.length-1]; if(t && t.name === m.name) t.items.push(m); else turns.push({ name:m.name, target:isTarget(m), items:[m] }) });
+  const tt = turns.filter(t => t.target), dbl = tt.filter(t => t.items.length > 1);
+  f.double_text_ratio = r2(dbl.length / Math.max(tt.length, 1));
+  f.double_text_avg_length = dbl.length ? r2(dbl.reduce((a, t) => a + t.items.length, 0) / dbl.length) : 0;
+  if(mine.length >= 12){
+    const k = mine.length / 3 | 0, avg = a => a.reduce((x, m) => x + words(m.content).length, 0) / a.length;
+    const a = avg(mine.slice(0, k)), b = avg(mine.slice(-k));
+    f.message_length_trend = b > a * 1.25 ? "increasing" : b < a * 0.8 ? "decreasing" : "stable";
+  }
+  const timed = msgs.filter(m => Number.isFinite(m.time));
+  const hasTime = timed.length >= 10 && timed.length >= msgs.length * 0.6;
+  if(!hasTime) return { f, hasTime, timed };
+  // a conversation is a run of messages with no silence of six hours or more
+  let opens = 0, mineOpens = 0, mineEnds = 0, gaps = 0, prev = null;
+  timed.forEach(m => {
+    if(!prev || m.time - prev.time >= 216e5){ opens++; if(isTarget(m)) mineOpens++; if(prev && isTarget(prev)) mineEnds++ }
+    if(prev && m.time - prev.time >= 1728e5) gaps++;
+    prev = m;
+  });
+  if(prev && isTarget(prev)) mineEnds++;
+  f.initiation_ratio = some(mineOpens / opens); f.conversation_ender_ratio = some(mineEnds / opens); f.conversation_gap_count = gaps;
+  const rt = [];
+  for(let i = 1; i < timed.length; i++){
+    const a = timed[i-1], b = timed[i], d = (b.time - a.time) / 6e4;
+    if(a.name !== b.name && isTarget(b) && d >= 0 && d < 1440) rt.push(d);
+  }
+  rt.sort((a, b) => a - b);
+  if(rt.length){
+    const mean = rt.reduce((a, b) => a + b, 0) / rt.length, v = rt.reduce((a, b) => a + (b - mean) ** 2, 0) / rt.length;
+    Object.assign(f, { response_time_median: Math.max(r2(rt[rt.length >> 1]), 0.5), response_time_std: r2(Math.sqrt(v)), response_time_variance: r2(v),
+      response_time_p90: r2(rt[Math.min(rt.length - 1, Math.floor(rt.length * 0.9))]),
+      fast_reply_ratio: r2(rt.filter(x => x < 5).length / rt.length), slow_reply_ratio: r2(rt.filter(x => x > 60).length / rt.length) });
+  }
+  const bursts = tt.filter(t => t.items.length >= 3 && t.items.every((m, i) => !i || (m.time - t.items[i-1].time) < 3e5));
+  f.burst_count = bursts.length; f.avg_burst_length = bursts.length ? r2(bursts.reduce((a, t) => a + t.items.length, 0) / bursts.length) : 0;
+  const hs = mine.filter(m => Number.isFinite(m.time)).map(m => new Date(m.time).getHours()), part = (a, b) => r2(hs.filter(h => h >= a && h < b).length / Math.max(hs.length, 1));
+  f.late_night_ratio = r2(part(22, 24) + part(0, 6)); f.morning_ratio = part(6, 12); f.afternoon_ratio = part(12, 18); f.evening_ratio = part(18, 22);
+  return { f, hasTime, timed };
+}
+// ==features:end==
+
 function buildPayload(){
-  if(!targetName || !meName) throw new Error("Choose who is who first.");
-  const msgs = parsedMsgs.map(m => ({
-    sender: m.name === targetName ? "TARGET" : "OTHER",
+  const group = isGroupLens();
+  if(!meName || (!targetName && !group)) throw new Error("Choose who is who first.");
+  const read = parsedMsgs.slice(-MAX_READ);
+  const isTarget = m => group || m.name === targetName;
+  const { f, hasTime, timed } = measure(read, isTarget);
+  const msgs = read.map(m => ({
+    // everyone keeps their own name: in a chat of more than two, nobody is folded into somebody else
+    sender: !group && m.name === targetName ? "TARGET" : m.name === meName ? "OTHER" : m.name,
     content: m.content,
-    timestamp: new Date().toISOString()
-  })).slice(-600);
-  const t = msgs.filter(m=>m.sender==="TARGET").length;
-  const words = msgs.reduce((a,m)=>a+m.content.split(/\s+/).length,0);
+    timestamp: Number.isFinite(m.time) ? stampOf(m.time) : "no time"
+  }));
   const extra = sampleId ? { sample: true, sampleId } : {};
   return {
     ...extra,
     // noStore: the /analyze fallback must not keep a cached copy of the report
     noStore: true,
     deviceId: deviceId(), analysis_type: lens.id, language: $("lang").value,
-    messages: msgs, features: {},
+    messages: msgs, features: f,
     metadata: {
-      total_messages: msgs.length, target_messages: t, other_messages: msgs.length - t,
-      avg_message_length_words: Math.round(words / Math.max(msgs.length,1)),
-      target_person_name: targetName, other_person_name: meName,
-      target_gender: $("gender").value || null
+      total_messages: msgs.length, target_messages: f.target_messages, other_messages: f.other_messages,
+      avg_message_length_words: Math.round(f.avg_msg_length_words),
+      date_range: hasTime ? stampOf(timed[0].time) + " to " + stampOf(timed[timed.length-1].time)
+        : "not available. This chat was imported without message times, so ignore every figure below about response time, who starts or ends conversations, bursts, gaps and time of day, and say nothing about them",
+      target_person_name: group ? "the group" : targetName, other_person_name: meName,
+      participants: [...new Set(read.map(m => m.name))].slice(0, 40),
+      target_gender: group ? null : $("gender").value || null
     }
   };
 }
@@ -1953,7 +2068,7 @@ async function analyze(){
     }
     waitDone();
     runWasSample = isSample;
-    render(report);
+    render(report); libAdd(report);
     if(!isSample){ consumeCredit(); setTimeout(showUpsell, 1500) }   // the sample never spends the reading
     rail(4); offerInstall();
     track("reading_done", { secs: Math.round((Date.now() - t0) / 1000), sample: isSample }, { flush:true });
@@ -2039,7 +2154,7 @@ async function buy(pack, plan){
   }catch(e){ showErr(esc(e.message)) }
 }
 
-// ---------- Telegram: direct sign-in, same flow the iPhone app used ----------
+// ---------- Telegram: direct sign-in, in the browser ----------
 let tgClient = null, tgPhone = "", tgHash = "", tgDialogs = [];
 const tgSay = m => { $("tgStatus").textContent = m || "" };
 const tgShow = id => ["tgStep0","tgPhone","tgCode","tgPass","tgChats"].forEach(x => $(x).classList.toggle("hide", x !== id));
@@ -2366,9 +2481,14 @@ function sectionBadge(key, v){
   return "";
 }
 
-function render(data){
+// What the report on screen is about: kept apart from the form, so an older
+// reading can be opened while something else is being prepared.
+let repMeta = { lens:null, who:"", n:0, sample:false };
+function render(data, meta){
+  repMeta = meta || { lens, who: isGroupLens() ? "The whole group" : targetName, n: Math.min(parsedMsgs.length, MAX_READ), sample: runWasSample };
+  const lens_ = repMeta.lens;
   lastReport = data;
-  const colour = lens ? lens.color : "#25375B";
+  const colour = lens_ ? lens_.color : "#25375B";
 
   // hero
   const hero = data.executive_summary || data.summary || "";
@@ -2385,13 +2505,13 @@ function render(data){
   if(cut){ headline = cut[1]; rest = cut[2] }
   const headCls = headline.length > 150 ? " long" : "";
 
-  let html = runWasSample ? `<div class="sample-cta"><b>This is a sample reading of a made-up conversation.</b> Yours reads your real chat the same way, and the first one is free.
+  let html = repMeta.sample ? `<div class="sample-cta"><b>This is a sample reading of a made-up conversation.</b> Yours reads your real chat the same way, and the first one is free.
       <br><button class="btn btn-primary" onclick="readMine()">Read my own conversation</button></div>` : "";
   html += `<div class="rep-hero">
-      <span class="lenstag"><img src="/assets/${lens ? lens.icon : "appicon.png"}" alt="">${esc(lens ? lens.name : "")} Lens</span>${runWasSample ? `<span class="sampletag">Sample reading</span>` : ""}
+      <span class="lenstag"><img src="/assets/${lens_ ? lens_.icon : "appicon.png"}" alt="">${esc(lens_ ? lens_.name : "")} Lens</span>${repMeta.sample ? `<span class="sampletag">Sample reading</span>` : ""}
       ${headline ? `<h2 class="${headCls.trim()}">${esc(headline)}</h2>` : ""}
       ${rest ? `<p class="hero-rest">${esc(rest)}</p>` : ""}
-      <p class="who">${esc(targetName)} &middot; ${parsedMsgs.length.toLocaleString()} messages read</p>
+      <p class="who"><b>${esc(repMeta.who)}</b> &middot; <span>${repMeta.n.toLocaleString()} messages read</span></p>
       ${typeof scoreHost.overall_score === "number" ? `<div class="hero-row">
         ${ring(scoreHost.overall_score, 92)}
         <div class="hero-meta">
@@ -2417,9 +2537,9 @@ function render(data){
   }).join("");
 
   html += `<div class="repbar">
-      <button class="btn btn-primary" onclick="shareReport()">Share</button>
-      <button class="btn" style="background:var(--cream-warm);color:var(--ink)" onclick="copyReport()">Copy</button>
-      <button class="btn" style="background:var(--cream-warm);color:var(--ink)" onclick="printReport()">Save as PDF</button>
+      <button class="btn btn-primary" onclick="shareImage()">Share image</button>
+      <button class="btn" style="background:var(--cream-warm);color:var(--ink)" onclick="shareReport()">Share text</button>
+      <button class="btn" style="background:var(--cream-warm);color:var(--ink)" onclick="printReport()">PDF</button>
     </div>`;
 
   $("out").innerHTML = html;
@@ -2435,21 +2555,22 @@ function render(data){
 function reportAsText(){
   if(!lastReport) return "";
   const lines = [];
-  lines.push(`Persona Lens: ${lens ? lens.name : ""} Lens reading of ${targetName}`);
-  if(runWasSample) lines.push("Sample reading of a made-up conversation");
-  lines.push(`${parsedMsgs.length} messages read`);
+  const t_ = window.PLi18n ? PLi18n.t : x => x;
+  lines.push(`Persona Lens: ${t_((repMeta.lens ? repMeta.lens.name : "") + " Lens")} · ${t_(repMeta.who)}`);
+  if(repMeta.sample) lines.push(t_("Sample reading of a made-up conversation"));
+  lines.push(t_(`${repMeta.n.toLocaleString()} messages read`));
   if(lastReport.executive_summary) lines.push("", lastReport.executive_summary);
   const walk = (o, depth) => {
     for(const [k,v] of Object.entries(o)){
       if(SKIP.has(k)) continue;
       if(v === null || v === undefined || v === "") continue;
       const pad = "  ".repeat(depth);
-      if(typeof v === "string"){ lines.push(`${pad}${TITLE(k)}: ${v}`) }
-      else if(typeof v === "number"){ lines.push(`${pad}${TITLE(k)}: ${v}`) }
+      if(typeof v === "string"){ lines.push(`${pad}${t_(TITLE(k))}: ${v}`) }
+      else if(typeof v === "number"){ lines.push(`${pad}${t_(TITLE(k))}: ${v}`) }
       else if(Array.isArray(v)){
-        lines.push(`${pad}${TITLE(k)}:`);
+        lines.push(`${pad}${t_(TITLE(k))}:`);
         v.forEach(x => typeof x === "object" && x ? walk(x, depth+1) : lines.push(`${pad}  - ${x}`));
-      } else if(typeof v === "object"){ lines.push("", `${pad}${TITLE(k)}`); walk(v, depth+1) }
+      } else if(typeof v === "object"){ lines.push("", `${pad}${t_(TITLE(k))}`); walk(v, depth+1) }
     }
   };
   const rest = Object.assign({}, lastReport); delete rest.executive_summary; delete rest._meta;
@@ -2458,6 +2579,96 @@ function reportAsText(){
   return lines.join("\n");
 }
 function shareLine(){ return SHARE_LINE[CODE_BY_LANG[$("lang").value] || "en"] || SHARE_LINE.en }
+// ---------- share image: 1080 x 1920, drawn here, no names on it ----------
+function cardFacts(d){
+  const nodes = Object.values(d).filter(v => v && typeof v === "object" && !Array.isArray(v));
+  const get = ks => { for(const k of ks) for(const v of nodes) if(typeof v[k] === "string" && v[k].trim()) return v[k].trim(); return "" };
+  const score = nodes.map(v => ["overall_score","health_score","chemistry_score","energy_score","clarity_score"].map(k => v[k]).find(x => typeof x === "number")).find(x => typeof x === "number");
+  return { name: get(["persona_name","partner_archetype","archetype_name","dynamic_name"]), line: get(["tagline","label"]), score };
+}
+async function drawCard(){
+  const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), t_ = window.PLi18n ? PLi18n.t : v => v, L = repMeta.lens, col = L ? L.color : "#6BA7B3", F = cardFacts(lastReport);
+  try{ await document.fonts.load("700 80px 'TeX Gyre Bonum'") }catch(_){}
+  const img = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src });
+  const icon = await img("/assets/" + (L ? L.icon : "appicon.png"));
+  x.fillStyle = "#25375B"; x.fillRect(0, 0, W, H);
+  x.fillStyle = col; x.globalAlpha = .16; x.beginPath(); x.arc(W, 180, 560, 0, 7); x.fill(); x.beginPath(); x.arc(0, H - 120, 480, 0, 7); x.fill(); x.globalAlpha = 1;
+  const wrap = (txt, font, max, maxLines) => {
+    x.font = font; const out = []; let cur = "";
+    for(const w of String(txt).split(/\s+/)){ const n = cur ? cur + " " + w : w; if(x.measureText(n).width > max && cur){ out.push(cur); cur = w } else cur = n }
+    if(cur) out.push(cur);
+    if(out.length > maxLines){ out.length = maxLines; out[maxLines-1] = out[maxLines-1].replace(/[\s,;:.]+$/, "") + "…" }
+    return out;
+  };
+  const serif = "'TeX Gyre Bonum','Bookman',Georgia,serif", sans = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+  x.textAlign = "center"; x.textBaseline = "alphabetic";
+  if(icon) x.drawImage(icon, W/2 - 90, 250, 180, 180);
+  x.fillStyle = col; x.font = "700 38px " + sans; x.fillText(t_((L ? L.name : "") + " Lens").toUpperCase(), W/2, 510);
+  let size = 104, title = F.name || t_((L ? L.name : "") + " Lens"), rows;
+  do{ rows = wrap(title, `700 ${size}px ${serif}`, 900, 9); size -= 6 } while(rows.length > 3 && size > 60);
+  size += 6; x.fillStyle = "#fff"; let y = 660; rows.slice(0, 4).forEach(l => { x.fillText(l, W/2, y); y += size * 1.18 });
+  const sub = F.line || String(lastReport.executive_summary || "").split(/(?<=[.!?])\s/)[0];
+  x.fillStyle = "rgba(255,255,255,.82)"; y += 10; wrap(sub, "400 46px " + sans, 860, 5).forEach(l => { x.fillText(l, W/2, y); y += 64 });
+  if(typeof F.score === "number"){
+    const cy = Math.max(y + 190, 1290); x.lineWidth = 22; x.lineCap = "round"; x.strokeStyle = "rgba(255,255,255,.18)"; x.beginPath(); x.arc(W/2, cy, 140, 0, 7); x.stroke();
+    x.strokeStyle = col; x.beginPath(); x.arc(W/2, cy, 140, -Math.PI/2, -Math.PI/2 + 2*Math.PI*Math.max(0, Math.min(100, F.score))/100); x.stroke();
+    x.fillStyle = "#fff"; x.font = "700 96px " + serif; x.fillText(String(F.score), W/2, cy + 32);
+  }
+  x.fillStyle = "rgba(255,255,255,.7)"; x.font = "400 36px " + sans; x.fillText(t_("Your first reading is free"), W/2, H - 210);
+  x.fillStyle = "#fff"; x.font = "700 50px " + sans; x.fillText("persona-lens.com", W/2, H - 140);
+  return new Promise(ok => c.toBlob(ok, "image/png"));
+}
+async function shareImage(){
+  try{
+    const blob = await drawCard(), file = new File([blob], "persona-lens.png", { type:"image/png" });
+    if(navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file] }); return }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "persona-lens.png"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast("Image saved.");
+  }catch(e){ if(String(e.name) !== "AbortError") toast("Could not make the image on this device.") }
+}
+
+// ---------- my readings: kept in this browser only, until deleted ----------
+const LIB = "pl_readings", LIB_MAX = 40;
+function libGet(){ try{ const a = JSON.parse(localStorage.getItem(LIB) || "[]"); return Array.isArray(a) ? a : [] }catch(_){ return [] } }
+function libPut(a){
+  while(a.length){ try{ localStorage.setItem(LIB, JSON.stringify(a)); return true }catch(_){ a.pop() } }   // full: the oldest goes first
+  try{ localStorage.removeItem(LIB) }catch(_){}
+  return false;
+}
+function libAdd(report){
+  if(repMeta.sample || !repMeta.lens) return;
+  const a = libGet(); a.unshift({ id: Date.now().toString(36), t: Date.now(), lens: repMeta.lens.id, who: repMeta.who, n: repMeta.n, report });
+  libPut(a.slice(0, LIB_MAX)); paintLib();
+}
+let libFilter = "";
+function paintLib(){
+  const a = libGet(), link = $("libLink");
+  link.classList.toggle("hide", !a.length); link.textContent = `My readings (${a.length})`;
+  if(!a.length){ $("libBox").classList.add("hide"); return }
+  const used = LENSES.filter(l => a.some(x => x.lens === l.id));
+  if(libFilter && !used.some(l => l.id === libFilter)) libFilter = "";
+  $("libTabs").classList.toggle("hide", used.length < 2);
+  $("libTabs").innerHTML = [["", "All"], ...used.map(l => [l.id, l.name])].map(([id, nm]) => `<button class="tab${libFilter === id ? " on" : ""}" onclick="libFilter='${id}';paintLib()">${nm}</button>`).join("");
+  const loc = CODE_BY_LANG[$("lang").value] || "en";
+  $("libList").innerHTML = a.filter(x => !libFilter || x.lens === libFilter).map(x => { const l = LENSES.find(z => z.id === x.lens) || {};
+    return `<li><button class="lib-open" onclick="libOpen('${esc(x.id)}')"><img src="/assets/${l.icon || "appicon.png"}" alt=""><span><b data-notr>${esc(x.who)}</b><small><span>${esc(l.name || "")} Lens</span> &middot; <span>${new Date(x.t).toLocaleDateString(loc === "en" ? "en-GB" : loc, { day:"numeric", month:"short", year:"numeric" })}</span></small></span></button>
+      <button class="lib-del" onclick="libDel('${esc(x.id)}')" aria-label="Delete this reading">&times;</button></li>` }).join("");
+}
+function libToggle(){ paintLib(); $("libBox").classList.toggle("hide"); if(!$("libBox").classList.contains("hide")) $("libBox").scrollIntoView({behavior:"smooth",block:"start"}) }
+function libOpen(id){
+  const x = libGet().find(v => v.id === id); if(!x) return;
+  $("libBox").classList.add("hide");
+  render(x.report, { lens: LENSES.find(l => l.id === x.lens) || null, who: x.who, n: x.n, sample:false });
+}
+function libDel(id){ libPut(libGet().filter(v => v.id !== id)); paintLib() }
+let libArm = 0;
+function libClear(){
+  const b = $("libClear");
+  if(Date.now() - libArm > 4000){ libArm = Date.now(); b.textContent = "Tap again to delete them all"; setTimeout(() => { b.textContent = "Delete all my readings" }, 4000); return }
+  libArm = 0; try{ localStorage.removeItem(LIB) }catch(_){}
+  b.textContent = "Delete all my readings"; paintLib(); toast("All readings deleted from this browser.");
+}
 function readMine(){
   $("p2").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -2467,7 +2678,7 @@ function printReport(){
 }
 async function shareReport(){
   const text = reportAsText();
-  const title = `Persona Lens: ${lens ? lens.name : ""} reading`;
+  const title = "Persona Lens";
   try{
     // The link is already the last line of the text; passing url too makes many apps paste it twice.
     if(navigator.share){ await navigator.share({ title, text }); return }
@@ -2515,15 +2726,24 @@ function parseDeepLink(search){
 // ==deeplink:end==
 function applyLangCode(code){
   $("privacyLink").href = SAFE_GUIDE[code] || SAFE_GUIDE.en;
+  const pre = code && code !== "en" ? "/" + code : "";
+  $("footPrivacy").href = pre + "/privacy.html"; $("footTerms").href = pre + "/terms.html";
+  if(window.PLi18n) PLi18n.set(code || "en");
   document.querySelectorAll(".lang-picker .lang-flag").forEach(f => f.classList.toggle("active", f.classList.contains("flag-" + code)));
 }
 $("lang").addEventListener("change", () => { $("privacyLink").href = SAFE_GUIDE[CODE_BY_LANG[$("lang").value]] || SAFE_GUIDE.en });
-$("lang").addEventListener("change", () => { paintPlans(); paintRestore() });
+$("lang").addEventListener("change", () => { paintPlans(); paintRestore(); applyLangCode(CODE_BY_LANG[$("lang").value]); paintLib() });
 
 (async function(){
   paintLenses(); paintSources();
   const dl = parseDeepLink(location.search);
-  if(dl.language){ $("lang").value = dl.language; applyLangCode(dl.langCode) }
+  // the link decides, then the last choice made here, then the browser
+  let lc = dl.langCode;
+  try{ lc = lc || localStorage.getItem("pl_lang") }catch(_){}
+  lc = lc || String(navigator.language || "en").slice(0,2).toLowerCase();
+  if(!LANG_BY_CODE[lc]) lc = "en";
+  if(dl.langCode) try{ localStorage.setItem("pl_lang", lc) }catch(_){}
+  $("lang").value = LANG_BY_CODE[lc]; applyLangCode(lc); paintLib();
   try{ if(dl.src) sessionStorage.setItem("pl_src", dl.src) }catch(_){}
   // a lens in the link behaves exactly like tapping it
   if(dl.lensId) pickLens(dl.lensId);
