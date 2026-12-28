@@ -237,6 +237,39 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
 .prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--lensc,var(--navy));transition:width .45s linear;overflow:hidden}
 .prog i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-100%);animation:shimmer 1.8s ease-in-out infinite}
 @keyframes shimmer{to{transform:translateX(100%)}}
+
+/* ---------- message scanner ---------- */
+.scanner{position:relative;height:280px;overflow:hidden;border-radius:var(--radius-sm);background:linear-gradient(180deg,rgba(37,55,91,.03) 0%,rgba(37,55,91,.06) 100%);margin:18px 0 6px;border:1px solid var(--border)}
+.scanner::before,.scanner::after{content:"";position:absolute;left:0;right:0;z-index:3;pointer-events:none}
+.scanner::before{top:0;height:50px;background:linear-gradient(to bottom,var(--card) 0%,transparent 100%)}
+.scanner::after{bottom:0;height:50px;background:linear-gradient(to top,var(--card) 0%,transparent 100%)}
+.scan-track{position:relative;padding:14px 16px;will-change:transform}
+.scan-msg{display:flex;flex-direction:column;margin-bottom:6px;max-width:82%;animation:scanIn .3s ease-out both}
+.scan-msg.me{align-self:flex-end;margin-left:auto}
+.scan-msg .s-name{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:2px;padding-left:2px}
+.scan-msg .s-bubble{font-size:13px;line-height:1.45;padding:9px 13px;border-radius:14px;color:var(--ink);word-break:break-word;position:relative}
+.scan-msg:not(.me) .s-bubble{background:var(--elevated);border:1px solid var(--border);border-bottom-left-radius:4px}
+.scan-msg.me .s-bubble{background:color-mix(in srgb,var(--lensc,var(--navy)) 12%,var(--card));border:1px solid color-mix(in srgb,var(--lensc,var(--navy)) 20%,var(--border));border-bottom-right-radius:4px}
+.scan-msg .s-time{font-size:9.5px;color:var(--text-3);margin-top:2px;padding-left:2px;opacity:.7}
+@keyframes scanIn{from{opacity:0;transform:translateY(6px)}}
+
+/* scan line */
+.scan-beam{position:absolute;left:0;right:0;height:2px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,var(--lensc,var(--navy)) 20%,var(--lensc,var(--navy)) 80%,transparent 100%);
+  box-shadow:0 0 12px 3px color-mix(in srgb,var(--lensc,var(--navy)) 50%,transparent);
+  opacity:.7;animation:beamSweep 3.2s ease-in-out infinite}
+@keyframes beamSweep{0%{top:10%}50%{top:85%}100%{top:10%}}
+
+/* highlighted words */
+.scan-hl{display:inline;position:relative;background:color-mix(in srgb,var(--lensc,var(--navy)) 18%,transparent);border-radius:3px;padding:0 2px;animation:hlPulse 1.8s ease-out forwards}
+.scan-hl::after{content:attr(data-tag);position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--lensc,var(--navy));white-space:nowrap;background:color-mix(in srgb,var(--lensc,var(--navy)) 10%,var(--card));border:1px solid color-mix(in srgb,var(--lensc,var(--navy)) 25%,var(--border));border-radius:4px;padding:2px 6px;opacity:0;animation:tagIn .4s .15s ease-out forwards;pointer-events:none}
+@keyframes hlPulse{0%{background:color-mix(in srgb,var(--lensc,var(--navy)) 35%,transparent)}100%{background:color-mix(in srgb,var(--lensc,var(--navy)) 12%,transparent)}}
+@keyframes tagIn{to{opacity:1}}
+
+/* scanner label */
+.scan-label{position:absolute;bottom:8px;right:12px;z-index:4;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);opacity:.6}
+.sw{transition:background .3s,color .3s}
+
 .phases{display:flex;justify-content:space-between;list-style:none;margin:8px 0 0;padding:0}
 .phases li{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--text-3);opacity:.5;transition:opacity .3s}
 .phases li.done{opacity:.85}
@@ -500,6 +533,11 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
       <div class="prog" id="prog" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progFill"></i></div>
       <ol class="phases" id="phases"><li>Count</li><li>Read</li><li>Write</li><li>Assemble</li></ol>
       <p class="wait-meta"><span id="waitEta">Usually 2 to 3 minutes</span><span id="waitClock">0:00</span></p>
+    </div>
+    <div class="scanner" id="scanner">
+      <div class="scan-beam"></div>
+      <div class="scan-track" id="scanTrack" style="display:flex;flex-direction:column"></div>
+      <span class="scan-label">scanning messages</span>
     </div>
     <p class="wlab">From your conversation</p>
     <div id="feat" class="feat" aria-live="polite"></div>
@@ -1714,10 +1752,11 @@ function waitStart(){
   $("live").innerHTML = ""; $("live").className = "live"; $("liveWrap").classList.add("hide");
   $("liveLab").textContent = "The reading, as it is written"; $("liveMore").textContent = "Show all"; $("liveCount").textContent = "";
   $("workMsg").textContent = PHASE_MSG.count;
+  scannerInit();
   waitTick();
   WAIT.timer = setInterval(waitTick, 400);
 }
-function waitStop(){ if(WAIT.timer) clearInterval(WAIT.timer); WAIT.timer = null }
+function waitStop(){ if(WAIT.timer) clearInterval(WAIT.timer); WAIT.timer = null; scannerStop() }
 
 function waitPhase(p){
   if(WAIT.phase === "fallback") return;
@@ -1849,6 +1888,7 @@ function fileFound(f){
 }
 
 function startAssemble(){
+  scannerStop(); $("scanner").style.display = "none";
   const keys = (lens && SECTIONS[lens.id]) || [];
   WAIT.secs = ["Headline", ...keys.map(k => TITLE(k))];
   // spread over the typical 40 to 80 s; the last one only completes when the report is really here
@@ -1871,6 +1911,73 @@ function tickAssemble(now){
   if(k === WAIT.secDone) return;
   WAIT.secDone = k;
   $("secList").querySelectorAll("li").forEach((li, i) => { li.className = i < k ? "done" : i === k ? "on" : "" });
+}
+
+// ---------- message scanner ----------
+const SCAN = { raf: null, offset: 0, speed: 0.35, hlTimer: null, hlCount: 0 };
+const SCAN_TAGS = ["emotion detected","pattern found","key phrase","tone shift","attachment cue","recurring theme","boundary language","repair attempt"];
+
+function scannerInit(){
+  const track = $("scanTrack");
+  track.innerHTML = "";
+  SCAN.offset = 0; SCAN.hlCount = 0;
+  const msgs = parsedMsgs.slice(-MAX_READ);
+  if(!msgs.length){ $("scanner").style.display = "none"; return }
+  $("scanner").style.display = "";
+  // render up to 120 messages as chat bubbles
+  const show = msgs.slice(-120);
+  const me = meName;
+  show.forEach(m => {
+    const d = document.createElement("div");
+    d.className = "scan-msg" + (m.name === me ? " me" : "");
+    const nameEl = m.name !== me ? `<span class="s-name">${esc(m.name)}</span>` : "";
+    const timeStr = Number.isFinite(m.time) ? new Date(m.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) : "";
+    // wrap individual words in spans for highlighting
+    const wordsHtml = esc(m.content.length > 200 ? m.content.slice(0, 197) + "…" : m.content)
+      .split(/(\s+)/).map(w => /\S/.test(w) ? `<span class="sw">${w}</span>` : w).join("");
+    d.innerHTML = nameEl + `<span class="s-bubble">${wordsHtml}</span>` + (timeStr ? `<span class="s-time">${timeStr}</span>` : "");
+    track.appendChild(d);
+  });
+  // start auto-scroll
+  scannerScroll();
+  // start highlighting random words
+  SCAN.hlTimer = setInterval(scannerHighlight, 1600);
+}
+
+function scannerScroll(){
+  const track = $("scanTrack");
+  if(!track) return;
+  SCAN.offset += SCAN.speed;
+  const maxScroll = track.scrollHeight - 280;
+  if(SCAN.offset >= maxScroll) SCAN.offset = 0; // loop
+  track.style.transform = `translateY(-${SCAN.offset}px)`;
+  SCAN.raf = requestAnimationFrame(scannerScroll);
+}
+
+function scannerHighlight(){
+  const track = $("scanTrack");
+  if(!track) return;
+  const words = track.querySelectorAll(".sw:not(.scan-hl)");
+  if(!words.length) return;
+  // pick 1-2 random words visible-ish in the viewport
+  const containerRect = $("scanner").getBoundingClientRect();
+  const visible = Array.from(words).filter(w => {
+    const r = w.getBoundingClientRect();
+    return r.top >= containerRect.top && r.bottom <= containerRect.bottom && w.textContent.length > 2;
+  });
+  if(!visible.length) return;
+  const pick = visible[Math.floor(Math.random() * visible.length)];
+  const tag = SCAN_TAGS[SCAN.hlCount % SCAN_TAGS.length];
+  SCAN.hlCount++;
+  pick.classList.add("scan-hl");
+  pick.setAttribute("data-tag", tag);
+  // remove highlight after 2.5s
+  setTimeout(() => { pick.classList.remove("scan-hl"); pick.removeAttribute("data-tag") }, 2500);
+}
+
+function scannerStop(){
+  if(SCAN.raf){ cancelAnimationFrame(SCAN.raf); SCAN.raf = null }
+  if(SCAN.hlTimer){ clearInterval(SCAN.hlTimer); SCAN.hlTimer = null }
 }
 
 // ---------- analysis ----------
@@ -2765,3 +2872,8 @@ $("lang").addEventListener("change", () => { paintPlans(); paintRestore(); apply
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5433df6084448bfb1126a4a7d790d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "https://raw.githubusercontent.com/fabricebertinchamps-hub/personalens-website/main/app/index.html" ("https://raw.githubusercontent.com/fabricebertinchamps-hub/personalens-website/main/app/index.html")
