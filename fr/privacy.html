@@ -28,10 +28,10 @@
   "@type": "WebPage",
   "name": "Politique de confidentialité — Persona Lens",
   "description": "Comment Persona Lens traite vos conversations, quelles données nous touchons, et ce que nous n'en faisons jamais.",
-  "url": "https://persona-lens.com/privacy.html",
+  "url": "https://persona-lens.com/fr/privacy.html",
   "isPartOf": { "@type": "WebSite", "name": "Persona Lens", "url": "https://persona-lens.com/" },
   "publisher": { "@type": "Organization", "name": "Persona Lens", "url": "https://persona-lens.com/", "logo": "https://persona-lens.com/assets/appicon.png" },
-  "inLanguage": "en"
+  "inLanguage": "fr"
 }
 </script>
 
@@ -69,39 +69,42 @@
 
 <main class="legal-page">
   <div class="container">
-    <h1>Politique de confidentialité</h1>
-    <p class="legal-meta">Dernière mise à jour : 15 mai 2026</p>
-
-    <p>Persona Lens analyse ce que vous avez de plus personnel — vos vraies conversations. Nous l'avons construit comme nous voudrions que tout produit touchant à nos propres messages soit construit : collecte minimale de données, aucune revente, aucun entraînement sur vos chats, et rien stocké sur nos serveurs au-delà de ce qui est strictement nécessaire pour livrer votre lecture.</p>
-
-    <h2>Ce que nous collectons</h2>
+<h1>Politique de confidentialité</h1>
+    <p class="legal-meta">Dernière mise à jour : 28 décembre 2026</p>
+    <p>Persona Lens lit quelque chose de très personnel : une vraie conversation. Cette page dit ce qu'elle devient, qui y touche et ce qui reste où. Persona Lens est exploité par Chem Reset FZ-LLC, FXMB0064, Compass Building, Al Shohada Road, Al Hamra Industrial Zone-FZ, Ras Al Khaimah, UAE (licence 47011279). Questions : <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a>.</p>
+    <h2>Votre conversation</h2>
     <ul>
-      <li><strong>Le chat que vous soumettez.</strong> Le texte que vous collez ou importez est traité pour générer une lecture et n'est pas conservé après la livraison de la lecture.</li>
-      <li><strong>Événements d'utilisation anonymes.</strong> Ouvertures de l'app, sélections de lentilles, et rapports de crash — pas de contenu de chat, pas de noms, pas d'identifiants liés à vous.</li>
-      <li><strong>Reçus d'achat.</strong> Si vous passez en Pro ou achetez des crédits, Apple traite le paiement. Nous recevons un reçu d'Apple confirmant le droit — nous ne voyons jamais les détails de votre carte.</li>
+      <li><strong>Ce qui est envoyé.</strong> Les messages les plus récents de la discussion choisie (600 au maximum), avec les noms et les heures, et la lentille choisie.</li>
+      <li><strong>Où cela va.</strong> Par une connexion chiffrée vers notre serveur, hébergé par Cloudflare, qui le transmet à un modèle d'IA exploité par Anthropic. Le modèle rédige votre lecture et la renvoie.</li>
+      <li><strong>Ce que nous gardons.</strong> Rien. Nous ne conservons ni la conversation ni la lecture sur nos serveurs.</li>
+      <li><strong>Ce qu'Anthropic garde.</strong> Selon ses conditions standard pour les entreprises, Anthropic supprime le texte sous 30 jours et ne s'en sert pas pour entraîner ses modèles. Un texte peut être gardé plus longtemps s'il est signalé pour abus ou si la loi l'exige. Voir <a href="https://privacy.claude.com/en/articles/7996866" rel="noopener" target="_blank">sa page sur la conservation</a> (en anglais).</li>
     </ul>
-
-    <h2>Ce que nous ne collectons jamais</h2>
+    <h2>Ce qui reste dans votre navigateur</h2>
     <ul>
-      <li>Vos DMs Instagram, contacts, photos, agenda, ou localisation.</li>
-      <li>Votre vrai nom, numéro de téléphone, ou email — sauf si vous nous contactez directement.</li>
-      <li>Tout contenu de chat au-delà de celui que vous soumettez activement.</li>
+      <li><strong>Vos lectures.</strong> Enregistrées dans ce navigateur pour que vous puissiez les rouvrir. Toute personne qui utilise votre appareil peut les ouvrir. Vous pouvez en supprimer une ou toutes dans l'app, sous Mes lectures, ou en effaçant les données du site.</li>
+      <li><strong>Un numéro d'appareil aléatoire.</strong> Il relie ce navigateur à votre lecture gratuite et à vos achats. Il ne contient ni nom ni e-mail.</li>
+      <li><strong>Votre session Telegram,</strong> seulement si vous vous connectez à Telegram. Elle reste sur votre appareil jusqu'à votre déconnexion. Votre mot de passe va à Telegram, jamais à nous.</li>
     </ul>
-
-    <h2>Comment votre chat est traité</h2>
-    <p>Lorsque vous soumettez une conversation, elle est envoyée via une connexion chiffrée à notre backend d'analyse sans état, traitée pour générer votre lecture, puis supprimée. Le chat n'est ni conservé, ni journalisé, ni utilisé pour entraîner un quelconque modèle. La seule chose conservée est la lecture que vous recevez — et cette lecture vit dans le stockage local de votre propre navigateur, sur votre appareil, pas sur nos serveurs.</p>
-
-    <h2>Partage</h2>
-    <p>Nous ne vendons, ne louons, ni ne partageons vos données avec des annonceurs, des courtiers ou des tiers. Les seuls sous-traitants que nous utilisons sont Apple (pour la distribution de l'app et les achats in-app), et notre fournisseur d'hébergement pour servir ce site web. Aucun d'eux ne voit le contenu de votre chat.</p>
-
+    <h2>Ce que nous détenons</h2>
+    <ul>
+      <li><strong>Votre solde :</strong> le numéro d'appareil, les lectures restantes ou l'abonnement, et les dates.</li>
+      <li><strong>Vos achats.</strong> Stripe encaisse le paiement et détient les données de carte. Nous voyons votre e-mail, ce que vous avez acheté et le reçu, jamais le numéro de carte.</li>
+      <li><strong>Les demandes de restauration.</strong> Si vous demandez à restaurer un achat, nous gardons votre e-mail et votre note 14 jours.</li>
+      <li><strong>Des comptages.</strong> Combien de personnes ouvrent l'app, choisissent une lentille ou terminent une lecture, sans aucun contenu de discussion. Les visites sont comptées avec Cloudflare Web Analytics, sans cookie.</li>
+      <li><strong>L'adresse IP,</strong> pour une courte durée, afin d'éviter l'abus des lectures gratuites.</li>
+    </ul>
+    <h2>Ce que nous ne faisons jamais</h2>
+    <p>Nous ne vendons ni ne louons de données, n'affichons pas de publicité et n'entraînons aucun modèle sur vos conversations.</p>
+    <h2>Qui d'autre intervient</h2>
+    <p>Cloudflare (serveur et comptage des visites), Anthropic (modèle d'IA), Stripe (paiements), GitHub (hébergement de ces pages) et Telegram (seulement si vous le connectez). Ils opèrent hors des Émirats arabes unis, et certains aux États-Unis.</p>
+    <h2>Les autres personnes de la discussion</h2>
+    <p>Une conversation appartient à tous ceux qui y participent. N'envoyez que des discussions que vous avez le droit d'utiliser, et retirez ce qui n'a pas besoin d'être lu.</p>
     <h2>Vos droits</h2>
-    <p>Persona Lens ne maintient pas de compte pour vous. Il n'y a rien à connecter et rien lié à votre identité. Supprimer l'app retire tout ce qui a été généré sur votre appareil. Nous ne maintenons aucun canal de contact direct pour cette app, donc il n'y a aucune correspondance de notre côté à supprimer.</p>
-
+    <p>Vous pouvez demander ce que nous détenons sur vous, le faire corriger ou supprimer, ou vous opposer à son utilisation. Écrivez à <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a>. Nous répondons sous 30 jours. Si vous vivez dans l'UE ou au Royaume-Uni, vous pouvez aussi saisir votre autorité de protection des données.</p>
     <h2>Mineurs</h2>
-    <p>Persona Lens n'est pas conçu pour les utilisateurs de moins de 16 ans. Nous ne collectons pas sciemment de données de personnes de moins de 16 ans. Si vous pensez qu'un mineur a utilisé l'app, contactez-nous et nous vous aiderons.</p>
-
-    <h2>Modifications de cette politique</h2>
-    <p>Si nous changeons quelque chose de matériel dans la façon dont Persona Lens traite vos données, nous mettrons à jour cette page et noterons le changement dans l'app avant que le changement ne prenne effet.</p>
+    <p>Persona Lens est réservé aux personnes de 16 ans et plus.</p>
+    <h2>Modifications</h2>
+    <p>Si nous changeons notre façon de traiter les données, nous mettons à jour cette page et sa date.</p>
   </div>
 </main>
 
@@ -111,7 +114,7 @@
       <div class="footer-col footer-brand-col"><div class="footer-brand"><img src="/assets/appicon.png" alt="" class="footer-mark"/><p class="footer-name">Persona Lens</p></div><p class="footer-tag">Chaque message révèle qui vous êtes.</p></div>
       <div class="footer-col"><h4>Les lentilles</h4><ul><li><a href="lens-self.html">Soi</a></li><li><a href="lens-romantic.html">Romantique</a></li><li><a href="lens-friendship.html">Amitié</a></li><li><a href="lens-professional.html">Professionnel</a></li><li><a href="lens-family.html">Famille</a></li><li><a href="lens-group.html">Groupe</a></li></ul></div>
       <div class="footer-col"><h4>Produit</h4><ul><li><a href="/#how">Comment ça marche</a></li><li><a href="pricing.html">Tarifs</a></li><li><a href="science.html">La science</a></li><li><a href="testimonials.html">Exemples</a></li><li><a href="/guides/">Guides</a></li></ul></div>
-      <div class="footer-col"><h4>Légal</h4><ul><li><a href="privacy.html">Politique de confidentialité</a></li><li><a href="terms.html">Conditions d'utilisation</a></li></ul></div>
+      <div class="footer-col"><h4>Légal</h4><ul><li><a href="privacy.html">Politique de confidentialité</a></li><li><a href="terms.html">Conditions d'utilisation</a></li><li><a href="support.html">Aide</a></li></ul></div>
     </div>
     <div class="container footer-bottom"><span>© 2026 Persona Lens. Fait avec soin, pour aider.</span><span>Aperçus IA, pas un diagnostic.</span></div>
   </div>

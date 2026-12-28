@@ -3,37 +3,126 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Support — Persona Lens</title>
-<meta name="description" content="Help with Persona Lens: exporting chats, restoring purchases, managing your subscription, and what to do when an analysis fails." />
+<title>Support | Persona Lens</title>
+<meta name="description" content="Help with Persona Lens: importing a chat, restoring a purchase, cancelling, refunds, and what to do when a reading fails." />
 <meta name="theme-color" content="#25375B" />
 <link rel="canonical" href="https://persona-lens.com/support.html" />
 <link rel="alternate" hreflang="en" href="https://persona-lens.com/support.html" />
+<link rel="alternate" hreflang="fr" href="https://persona-lens.com/fr/support.html" />
+<link rel="alternate" hreflang="es" href="https://persona-lens.com/es/support.html" />
+<link rel="alternate" hreflang="ru" href="https://persona-lens.com/ru/support.html" />
 <link rel="alternate" hreflang="x-default" href="https://persona-lens.com/support.html" />
-<meta property="og:title" content="Support — Persona Lens" />
-<meta property="og:description" content="Help with Persona Lens: exporting chats, restoring purchases, managing your subscription, and what to do when an analysis fails." />
+<meta property="og:title" content="Support | Persona Lens" />
+<meta property="og:description" content="Help with Persona Lens: importing a chat, restoring a purchase, cancelling, refunds, and what to do when a reading fails." />
 <meta property="og:image" content="https://persona-lens.com/assets/appicon.png" />
 <meta property="og:url" content="https://persona-lens.com/support.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Persona Lens" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Support — Persona Lens" />
-<meta name="twitter:description" content="Help with Persona Lens: exporting chats, restoring purchases, managing your subscription, and what to do when an analysis fails." />
+<meta name="twitter:title" content="Support | Persona Lens" />
+<meta name="twitter:description" content="Help with Persona Lens: importing a chat, restoring a purchase, cancelling, refunds, and what to do when a reading fails." />
 <meta name="twitter:image" content="https://persona-lens.com/assets/appicon.png" />
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "url": "https://persona-lens.com/support.html",
-  "isPartOf": { "@type": "WebSite", "name": "Persona Lens", "url": "https://persona-lens.com/" },
-  "publisher": { "@type": "Organization", "name": "Persona Lens", "url": "https://persona-lens.com/", "logo": "https://persona-lens.com/assets/appicon.png" },
-  "inLanguage": "en",
-  "mainEntity": [
-    { "@type": "Question", "name": "How do I export my WhatsApp chat?", "acceptedAnswer": { "@type": "Answer", "text": "Open WhatsApp, go to the chat, tap the contact or group name, scroll down and tap Export Chat, then choose Without Media and share it to Persona Lens." } },
-    { "@type": "Question", "name": "How do I export my Telegram chat?", "acceptedAnswer": { "@type": "Answer", "text": "Open Telegram Desktop, select the chat, open the three dots menu, choose Export Chat History and pick JSON format." } },
-    { "@type": "Question", "name": "Is my conversation data stored?", "acceptedAnswer": { "@type": "Answer", "text": "No. Conversations are processed in real time and discarded immediately after the analysis. Chat content is never stored on our servers." } },
-    { "@type": "Question", "name": "How do I restore my purchases?", "acceptedAnswer": { "@type": "Answer", "text": "Open Settings in the app and tap Restore Purchases, signed in with the same Apple Account used for the original purchase." } },
-    { "@type": "Question", "name": "How do I cancel my subscription?", "acceptedAnswer": { "@type": "Answer", "text": "Subscriptions are billed by us through Stripe. Email hello@persona-lens.com to cancel or change one, then Persona Lens, then Cancel Subscription." } }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://persona-lens.com/support.html",
+ "inLanguage": "en",
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Persona Lens",
+  "url": "https://persona-lens.com/"
+ },
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I import a WhatsApp chat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In WhatsApp, open the chat, tap the name at the top, scroll down and tap Export chat, then Without media. Save the file, open Persona Lens and choose it. The .zip works as it is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I import a Telegram chat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sign in to Telegram from inside the app and pick a chat. Or use Telegram Desktop: three dots, Export chat history, machine-readable JSON."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What about other apps?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Copy the messages and paste them in. Each line should start with the name of the person speaking."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many messages do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "About 100 for a decent reading, 300 or more for a sharp one. The 600 most recent are read."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you keep my conversation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It goes to an AI model that writes the reading, and we do not store it. Your readings are saved in your own browser. Details are in the privacy policy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where are my past readings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the app, tap My readings. They are on the browser and device where you made them. Clearing the site data deletes them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I restore a purchase?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the app, tap Restore a purchase and enter the email you paid with. We check it and restore your access, usually within a day."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cancel my subscription?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Write to fabrice@chemreset.com from the email you paid with. We stop the next renewal, and you keep access until the end of the paid period."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I get a refund?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Write to fabrice@chemreset.com with the email you paid with and what went wrong. Refunds go back through Stripe to the card you used."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "The reading failed. What now?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A reading that fails is not counted. Try again after a minute, or paste the text instead of the file. If it keeps failing, tell us which lens and which format you used."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I read a chat with someone else in it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only use conversations you have the right to share, and never to control or expose anyone. A reading is not a diagnosis."
+   }
+  }
+ ]
 }
 </script>
 
@@ -59,53 +148,42 @@
   <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
 
-<main>
-  <div class="container legal">
-    <h1>Support</h1>
-    <p>Answers to the questions people ask most. If none of these solve it, use the support option in the app's Settings screen and we will get back to you.</p>
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <a href="/#lenses">The Lenses</a>
+  <a href="/#how">How It Works</a>
+  <a href="/science.html">Science</a>
+  <a href="/guides/">Guides</a>
+  <a href="/testimonials.html">Examples</a>
+  <a href="/pricing.html">Pricing</a>
+  <a class="mobile-cta" href="/app/?lang=en&amp;src=header">Try it free</a>
+</nav>
 
-    <h2>Getting your conversation into the app</h2>
-
-    <h3>WhatsApp</h3>
-    <p>Open WhatsApp, go to the chat you want to read, tap the contact or group name at the top, scroll down and tap <strong>Export Chat</strong>, then choose <strong>Without Media</strong> and share it straight to Persona Lens.</p>
-
-    <h3>Telegram</h3>
-    <p>You can sign in to Telegram from inside Persona Lens, or export by hand: open Telegram Desktop, select the chat, open the three dots menu, choose <strong>Export Chat History</strong> and pick <strong>JSON</strong> format.</p>
-
-    <h3>Anything else</h3>
-    <p>Any conversation you can copy as text can be pasted directly into the app. You do not need an export file.</p>
-
-    <h2>Your data</h2>
-    <p>Conversations are processed in real time and discarded as soon as the reading is generated. Chat content is never stored on our servers, never logged, and never used to train a model. The reading itself is kept in your browser's local storage on your device. Clearing site data removes it. The full detail is in the <a href="privacy.html">privacy policy</a>.</p>
-
-    <h2>Purchases and subscriptions</h2>
-
-    <h3>Restoring a purchase</h3>
-    <p>Open <strong>Settings</strong> inside the app and tap <strong>Restore Purchases</strong>. You need to be signed in with the same Apple Account you used originally.</p>
-
-    <h3>Cancelling a subscription</h3>
-    <p>Subscriptions are billed by us through Stripe. Email hello@persona-lens.com to cancel or change one. For reference, then <strong>Subscriptions</strong>, then <strong>Persona Lens</strong>, then <strong>Cancel Subscription</strong>. Cancelling stops the next renewal and you keep access until the current period ends.</p>
-
-    <h3>Refunds</h3>
-    <p>Refunds are issued by us through Stripe. Email hello@persona-lens.com, or request one at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>
-
-    <h2>When something goes wrong</h2>
-
-    <h3>The analysis failed</h3>
-    <p>Check that the export is in the expected format: JSON for Telegram, a .txt file for WhatsApp. If it still fails, try the copy and paste option instead, or try a different conversation. If it keeps failing, contact us from the app's Settings screen and say which lens and which format you used.</p>
-
-    <h3>The reading feels off</h3>
-    <p>Accuracy improves sharply with length. Short exchanges give the model very little to work with, and readings are most reliable above roughly a hundred messages. Persona Lens reads communication patterns. It is built for self-reflection and entertainment, and it is not a diagnosis.</p>
-
-    <h2>Using it on someone else</h2>
-    <p>The Romantic, Professional, Friendship, Family and Group lenses all read conversations involving other people. Make sure everyone in the conversation is comfortable with you doing that before you upload anything.</p>
-
-    <h2>App information</h2>
-    <ul>
-      <li>Persona Lens, the web app</li>
-      <li>Requires iOS 26.2 or later</li>
-      <li>Published by Chem Reset FZ-LLC</li>
-    </ul>
+<main class="legal-page">
+  <div class="container">
+<h1>Support</h1>
+    <h2>How do I import a WhatsApp chat?</h2>
+    <p>In WhatsApp, open the chat, tap the name at the top, scroll down and tap Export chat, then Without media. Save the file, open Persona Lens and choose it. The .zip works as it is.</p>
+    <h2>How do I import a Telegram chat?</h2>
+    <p>Sign in to Telegram from inside the app and pick a chat. Or use Telegram Desktop: three dots, Export chat history, machine-readable JSON.</p>
+    <h2>What about other apps?</h2>
+    <p>Copy the messages and paste them in. Each line should start with the name of the person speaking.</p>
+    <h2>How many messages do I need?</h2>
+    <p>About 100 for a decent reading, 300 or more for a sharp one. The 600 most recent are read.</p>
+    <h2>Do you keep my conversation?</h2>
+    <p>No. It goes to an AI model that writes the reading, and we do not store it. Your readings are saved in your own browser. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+    <h2>Where are my past readings?</h2>
+    <p>In the app, tap My readings. They are on the browser and device where you made them. Clearing the site data deletes them.</p>
+    <h2>How do I restore a purchase?</h2>
+    <p>In the app, tap Restore a purchase and enter the email you paid with. We check it and restore your access, usually within a day.</p>
+    <h2>How do I cancel my subscription?</h2>
+    <p>Write to <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a> from the email you paid with. We stop the next renewal, and you keep access until the end of the paid period.</p>
+    <h2>How do I get a refund?</h2>
+    <p>Write to <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a> with the email you paid with and what went wrong. Refunds go back through Stripe to the card you used.</p>
+    <h2>The reading failed. What now?</h2>
+    <p>A reading that fails is not counted. Try again after a minute, or paste the text instead of the file. If it keeps failing, tell us which lens and which format you used.</p>
+    <h2>Can I read a chat with someone else in it?</h2>
+    <p>Only use conversations you have the right to share, and never to control or expose anyone. A reading is not a diagnosis.</p>
+    <p style="margin-top:28px"><strong>Still stuck? Write to <a href="mailto:fabrice@chemreset.com">fabrice@chemreset.com</a>.</strong></p>
   </div>
 </main>
 
@@ -115,7 +193,7 @@
       <div class="footer-col footer-brand-col"><div class="footer-brand"><img src="assets/appicon.png" alt="" class="footer-mark"/><p class="footer-name">Persona Lens</p></div><p class="footer-tag">Every message reveals who you are.</p></div>
       <div class="footer-col"><h4>The Lenses</h4><ul><li><a href="lens-self.html">Self</a></li><li><a href="lens-romantic.html">Romantic</a></li><li><a href="lens-friendship.html">Friendship</a></li><li><a href="lens-professional.html">Professional</a></li><li><a href="lens-family.html">Family</a></li><li><a href="lens-group.html">Group</a></li></ul></div>
       <div class="footer-col"><h4>Product</h4><ul><li><a href="/#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="science.html">The science</a></li><li><a href="testimonials.html">Examples</a></li><li><a href="/guides/">Guides</a></li></ul></div>
-      <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="support.html">Support</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="privacy.html">Support</a></li></ul></div>
     </div>
     <div class="container footer-bottom"><span>© 2026 Persona Lens. Made with care, made to help.</span><span>AI insights, not diagnosis.</span></div>
   </div>

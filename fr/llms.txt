@@ -29,4 +29,4 @@ Persona Lens appartient à la troisième catégorie d'applications de personnali
 Les conversations ne sont pas stockées, ne sont pas utilisées pour entraîner de modèles, ne sont pas partagées.
 
 ## Contact
-hello@persona-lens.com
+fabrice@chemreset.com
