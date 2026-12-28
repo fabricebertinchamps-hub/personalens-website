@@ -527,14 +527,16 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
   </section>
 
   <section class="panel hide" id="restoreBox">
-    <h2 style="margin-top:0;font-size:20px">Restore a purchase</h2>
+    <h2 id="restoreTitle" style="margin-top:0;font-size:20px">Restore a purchase</h2>
     <div id="restoreForm">
-      <p style="margin:0 0 4px;font-size:14px;color:var(--text-2)">Bought on another phone or browser? Send us the email you paid with and we will restore your access on this device after a quick check.</p>
-      <label for="restoreEmail">The email you used at checkout</label>
+      <p id="restoreOnly" style="margin:0 0 6px;font-size:15px;font-weight:600">Only for people who have already paid.</p>
+      <p id="restoreIntro" style="margin:0 0 4px;font-size:14px;color:var(--text-2)">Bought on another phone or browser? Send us the email you paid with and we will restore your access on this device after a quick check.</p>
+      <label for="restoreEmail" id="restoreEmailLabel">The email you used at checkout</label>
       <input id="restoreEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:16px">
-      <label for="restoreNote">Anything we should know? (optional)</label>
+      <label for="restoreNote" id="restoreNoteLabel">Anything we should know? (optional)</label>
       <textarea id="restoreNote" maxlength="300" rows="2" style="min-height:64px;font-size:16px;font-family:inherit"></textarea>
       <button class="btn btn-primary" id="restoreBtn" onclick="sendRestore()" style="margin-top:12px">Send</button>
+      <p style="margin:16px 0 0;padding-top:14px;border-top:1px solid var(--border);font-size:14px;color:var(--text-2)"><span id="restoreNew">New here? You have nothing to restore.</span> <a href="#" id="restoreStart" onclick="restoreGoStart();return false" style="font-weight:600">Start a reading</a></p>
     </div>
     <p id="restoreMsg" style="margin:10px 0 0;font-size:15px;color:var(--text-2)"></p>
   </section>
@@ -667,8 +669,8 @@ function flushEvents(beacon){
   const body = JSON.stringify({ deviceId: deviceId(), token: session.token, src: attribution(), events: FUNNEL.q.splice(0, 25) });
   try{
     // text/plain keeps this a simple request: no CORS preflight, works with sendBeacon
-    if(beacon && navigator.sendBeacon && navigator.sendBeacon(API + "/web/event", new Blob([body], { type:"text/plain" }))) return;
-    fetch(API + "/web/event", { method:"POST", headers:{ "Content-Type":"text/plain" }, body, keepalive:true }).catch(() => {});
+    if(beacon && navigator.sendBeacon && navigator.sendBeacon(`${API}/web/event`, new Blob([body], { type:"text/plain" }))) return;
+    fetch(`${API}/web/event`, { method:"POST", headers:{ "Content-Type":"text/plain" }, body, keepalive:true }).catch(() => {});
   }catch(_){}
 }
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") flushEvents(true) });
@@ -744,7 +746,70 @@ async function redeemCode(){
 // Restore a purchase: the request goes to the owner, who approves it by email.
 // The flag in localStorage only says "this device asked", so the app knows to
 // check the status when it opens again.
-const RESTORE_SENT_TEXT = "Request sent. We will restore your access, usually within a day. Keep this page as it is: open the app on this device again later.";
+const RESTORE_T = {
+  en:{title:"Restore a purchase", only:"Only for people who have already paid.",
+      intro:"Bought on another phone or browser? Send us the email you paid with and we will restore your access on this device after a quick check.",
+      email:"The email you used at checkout", ph:"you@example.com", note:"Anything we should know? (optional)", send:"Send", sending:"Sending…",
+      fresh:"New here? You have nothing to restore.", start:"Start a reading", plans:"See the options",
+      sent:"Request sent. We will restore your access, usually within a day. Keep this page as it is: open the app on this device again later.",
+      badEmail:"Please enter the email you used at checkout.", longNote:"Please keep the note under 300 characters.",
+      limit:"Too many requests from this device or connection today. Please try again tomorrow.",
+      fail:"Could not send the request. Check your connection and try again.", down:"Could not reach Persona Lens. Try again.",
+      done:"Your purchase has been restored.", unlimited:"This device now has unlimited readings.", credits:n=>`Readings available on this device: ${n}.`,
+      no:"We could not match a purchase to your request. If you paid with a different email, you can send a new request with that one."},
+  fr:{title:"Restaurer un achat", only:"Uniquement si vous avez déjà payé.",
+      intro:"Vous avez acheté sur un autre téléphone ou navigateur ? Envoyez-nous l'e-mail utilisé pour le paiement : après une rapide vérification, nous rétablirons votre accès sur cet appareil.",
+      email:"L'e-mail utilisé lors du paiement", ph:"vous@exemple.com", note:"Une précision à ajouter ? (facultatif)", send:"Envoyer", sending:"Envoi…",
+      fresh:"Vous découvrez Persona Lens ? Vous n'avez rien à restaurer.", start:"Commencer une lecture", plans:"Voir les options",
+      sent:"Demande envoyée. Nous rétablirons votre accès, en général sous 24 heures. Rouvrez simplement l'application sur cet appareil un peu plus tard.",
+      badEmail:"Indiquez l'e-mail utilisé lors du paiement.", longNote:"La note ne doit pas dépasser 300 caractères.",
+      limit:"Trop de demandes aujourd'hui depuis cet appareil ou cette connexion. Réessayez demain.",
+      fail:"La demande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.", down:"Persona Lens est injoignable. Réessayez.",
+      done:"Votre achat a été restauré.", unlimited:"Les lectures sont maintenant illimitées sur cet appareil.", credits:n=>`Lectures disponibles sur cet appareil : ${n}.`,
+      no:"Nous n'avons trouvé aucun achat correspondant à votre demande. Si vous avez payé avec un autre e-mail, vous pouvez envoyer une nouvelle demande avec celui-ci."},
+  es:{title:"Restaurar una compra", only:"Solo si ya has pagado.",
+      intro:"¿Compraste en otro teléfono o navegador? Envíanos el correo con el que pagaste y, tras una breve comprobación, restauraremos tu acceso en este dispositivo.",
+      email:"El correo que usaste al pagar", ph:"tu@ejemplo.com", note:"¿Algo que debamos saber? (opcional)", send:"Enviar", sending:"Enviando…",
+      fresh:"¿Es tu primera vez? No tienes nada que restaurar.", start:"Empezar una lectura", plans:"Ver las opciones",
+      sent:"Solicitud enviada. Restauraremos tu acceso, normalmente en un día. Vuelve a abrir la aplicación en este dispositivo más tarde.",
+      badEmail:"Escribe el correo que usaste al pagar.", longNote:"La nota no puede superar los 300 caracteres.",
+      limit:"Demasiadas solicitudes hoy desde este dispositivo o conexión. Inténtalo de nuevo mañana.",
+      fail:"No se pudo enviar la solicitud. Comprueba tu conexión e inténtalo de nuevo.", down:"No se pudo conectar con Persona Lens. Inténtalo de nuevo.",
+      done:"Tu compra se ha restaurado.", unlimited:"Este dispositivo ya tiene lecturas ilimitadas.", credits:n=>`Lecturas disponibles en este dispositivo: ${n}.`,
+      no:"No encontramos ninguna compra que coincida con tu solicitud. Si pagaste con otro correo, puedes enviar una nueva solicitud con ese."},
+  ru:{title:"Восстановить покупку", only:"Только если вы уже оплатили.",
+      intro:"Покупали на другом телефоне или в другом браузере? Пришлите почту, указанную при оплате: после короткой проверки мы вернём доступ на этом устройстве.",
+      email:"Почта, указанная при оплате", ph:"you@example.com", note:"Хотите что-то добавить? (необязательно)", send:"Отправить", sending:"Отправляем…",
+      fresh:"Вы здесь впервые? Восстанавливать ничего не нужно.", start:"Начать разбор", plans:"Посмотреть варианты",
+      sent:"Запрос отправлен. Мы вернём доступ, обычно в течение суток. Просто откройте приложение на этом устройстве позже.",
+      badEmail:"Укажите почту, которую вы использовали при оплате.", longNote:"Комментарий не должен превышать 300 символов.",
+      limit:"Слишком много запросов сегодня с этого устройства или подключения. Попробуйте завтра.",
+      fail:"Не удалось отправить запрос. Проверьте подключение и попробуйте ещё раз.", down:"Не удалось связаться с Persona Lens. Попробуйте ещё раз.",
+      done:"Покупка восстановлена.", unlimited:"На этом устройстве теперь безлимитные разборы.", credits:n=>`Доступно разборов на этом устройстве: ${n}.`,
+      no:"Мы не нашли покупку по вашему запросу. Если вы платили с другой почтой, отправьте новый запрос с ней."},
+};
+// The language chosen in the app, or the browser's when nothing was chosen.
+function restoreLang(){
+  const picked = CODE_BY_LANG[$("lang").value] || "en";
+  if(picked !== "en" || parseDeepLink(location.search).langCode) return picked;
+  const nav = String(navigator.language || "en").slice(0,2).toLowerCase();
+  return RESTORE_T[nav] ? nav : "en";
+}
+function restoreT(){ return RESTORE_T[restoreLang()] }
+function restoreHasReading(){ return !!(session && (session.premium || session.credits > 0)) }
+function paintRestore(){
+  const t = restoreT();
+  $("restoreBox").lang = restoreLang();
+  $("restoreTitle").textContent = t.title; $("restoreOnly").textContent = t.only; $("restoreIntro").textContent = t.intro;
+  $("restoreEmailLabel").textContent = t.email; $("restoreEmail").placeholder = t.ph;
+  $("restoreNoteLabel").textContent = t.note; $("restoreBtn").textContent = t.send;
+  $("restoreNew").textContent = t.fresh; $("restoreStart").textContent = restoreHasReading() ? t.start : t.plans;
+}
+// Someone who never paid: back to the reading, or to the options once the free one is used.
+function restoreGoStart(){
+  $("restoreBox").classList.add("hide");
+  if(session && !restoreHasReading()) openPaywall(); else window.scrollTo({top:0, behavior:"smooth"});
+}
 function restoreFlag(v){
   try{
     if(v === undefined) return localStorage.getItem("pl_restore");
@@ -752,8 +817,9 @@ function restoreFlag(v){
   }catch(_){ return null }
 }
 function openRestore(){
+  paintRestore(); $("restoreMsg").textContent = "";
   $("restoreBox").classList.remove("hide");
-  if(restoreFlag() === "pending") showRestoreDone(RESTORE_SENT_TEXT);
+  if(restoreFlag() === "pending") showRestoreDone(restoreT().sent);
   $("restoreBox").scrollIntoView({behavior:"smooth",block:"center"});
   if(!$("restoreForm").classList.contains("hide")) setTimeout(() => $("restoreEmail").focus(), 300);
 }
@@ -764,9 +830,9 @@ function showRestoreDone(text){
 async function sendRestore(){
   const email = $("restoreEmail").value.trim();
   const note = $("restoreNote").value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("restoreMsg").textContent = "Please enter the email you used at checkout."; return }
-  if(note.length > 300){ $("restoreMsg").textContent = "Please keep the note under 300 characters."; return }
-  $("restoreBtn").disabled = true; $("restoreMsg").textContent = "Sending…";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("restoreMsg").textContent = restoreT().badEmail; return }
+  if(note.length > 300){ $("restoreMsg").textContent = restoreT().longNote; return }
+  $("restoreBtn").disabled = true; $("restoreMsg").textContent = restoreT().sending;
   try{
     const r = await fetch(`${API}/web/restore/request`, {method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({deviceId: deviceId(), email, note})});
@@ -774,15 +840,15 @@ async function sendRestore(){
     if(r.ok && d.ok){
       restoreFlag("pending");
       track("restore_requested", {}, { flush:true });
-      showRestoreDone(RESTORE_SENT_TEXT);
+      showRestoreDone(restoreT().sent);
     } else if(r.status === 429){
-      $("restoreMsg").textContent = "Too many requests from this device or connection today. Please try again tomorrow.";
+      $("restoreMsg").textContent = restoreT().limit;
     } else if(d.error === "invalid_email"){
-      $("restoreMsg").textContent = "Please enter the email you used at checkout.";
+      $("restoreMsg").textContent = restoreT().badEmail;
     } else {
-      $("restoreMsg").textContent = "Could not send the request. Check your connection and try again.";
+      $("restoreMsg").textContent = restoreT().fail;
     }
-  }catch(e){ $("restoreMsg").textContent = "Could not reach Persona Lens. Try again." }
+  }catch(e){ $("restoreMsg").textContent = restoreT().down }
   $("restoreBtn").disabled = false;
 }
 let restoreCheckedAt = 0;
@@ -797,14 +863,14 @@ async function checkRestore(){
     if(d.lastStatus === "approved"){
       await loadSession();
       $("restoreBox").classList.remove("hide");
-      const what = session && session.premium ? "This device now has unlimited readings."
-        : session && session.credits ? `This device now has ${session.credits === 1 ? "1 reading" : session.credits + " readings"}.` : "";
-      showRestoreDone(("Your purchase has been restored. " + what).trim());
+      const t = restoreT(); paintRestore();
+      const what = session && session.premium ? t.unlimited : session && session.credits ? t.credits(session.credits) : "";
+      showRestoreDone((t.done + " " + what).trim());
       if(session && (session.premium || session.credits)) $("paywall").classList.add("hide");
     } else if(d.lastStatus === "rejected"){
       $("restoreBox").classList.remove("hide");
       $("restoreForm").classList.remove("hide");
-      $("restoreMsg").textContent = "We could not match a purchase to your request. If you paid with a different email, you can send a new request with that one.";
+      paintRestore(); $("restoreMsg").textContent = restoreT().no;
     }
   }catch(_){}
 }
@@ -1878,7 +1944,7 @@ async function analyze(){
       }
       console.warn("stream failed, falling back:", streamErr && streamErr.message);
       waitFallback();
-      const res = await fetch(API + "/analyze", { method:"POST", headers, body: payload });
+      const res = await fetch(`${API}/analyze`, { method:"POST", headers, body: payload });
       const data = await res.json();
       if(res.status === 402){ const e = new Error("paywall"); e.paywall = true; throw e }
       if(res.status === 429){ const e = new Error("That is a lot of readings in a short time. Give it a minute, then try again."); e.code = "rate_limit"; throw e }
@@ -1907,7 +1973,7 @@ async function analyze(){
 
 const RUN = { t0: 0, firstText: false };
 async function streamAnalyze(payload, headers){
-  const res = await fetch(API + "/analyze/stream", { method:"POST", headers, body: payload });
+  const res = await fetch(`${API}/analyze/stream`, { method:"POST", headers, body: payload });
   if(res.status === 402){ const e = new Error("paywall"); e.paywall = true; throw e }
   if(res.status === 429){
     const d = await res.json().catch(() => ({}));
@@ -1950,7 +2016,7 @@ async function streamAnalyze(payload, headers){
 
 async function consumeCredit(){
   try{
-    const r = await fetch(API + "/credits/consume", {
+    const r = await fetch(`${API}/credits/consume`, {
       method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({ deviceId: deviceId(), idempotencyKey: lastKey })
     });
@@ -1963,7 +2029,7 @@ async function buy(pack, plan){
   clearErr();
   track("checkout_clicked", { plan: plan || pack || "" }, { flush:true, beacon:true });
   try{
-    const r = await fetch(API + "/web/checkout", {
+    const r = await fetch(`${API}/web/checkout`, {
       method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({ deviceId: deviceId(), pack: pack||null, plan: plan||null, origin: location.origin })
     });
@@ -1989,7 +2055,7 @@ function loadScript(src){
 
 async function tgCredentials(){
   if(!session || !session.token) await loadSession();
-  const r = await fetch(API + "/credentials", { headers: { "X-Web-Token": session.token } });
+  const r = await fetch(`${API}/credentials`, { headers: { "X-Web-Token": session.token } });
   if(!r.ok) throw new Error("Telegram is not available right now.");
   const d = await r.json();
   return { apiId: Number(d.telegram_api_id), apiHash: d.telegram_api_hash };
@@ -2452,7 +2518,7 @@ function applyLangCode(code){
   document.querySelectorAll(".lang-picker .lang-flag").forEach(f => f.classList.toggle("active", f.classList.contains("flag-" + code)));
 }
 $("lang").addEventListener("change", () => { $("privacyLink").href = SAFE_GUIDE[CODE_BY_LANG[$("lang").value]] || SAFE_GUIDE.en });
-$("lang").addEventListener("change", () => paintPlans());
+$("lang").addEventListener("change", () => { paintPlans(); paintRestore() });
 
 (async function(){
   paintLenses(); paintSources();
