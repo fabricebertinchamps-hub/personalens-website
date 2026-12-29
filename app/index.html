@@ -2609,15 +2609,19 @@ function bar(label, score, ev){
     <div class="bar"><i class="${barCls(pct)}" data-w="${pct}"></i></div>${ev ? `<p class="ev">${esc(ev)}</p>` : ""}</div>`;
 }
 function flagCard(o, good){
-  const title = o.title || o.type || o.name || "";
+  const title = o.title || o.type || o.name || o.flag || o.signal || o.pattern || o.action || "";
   const level = o.strength || o.severity || o.level || "";
   const cls = sevClass(level, good);
+  const desc = o.description || "";
+  const ev = o.evidence || o.quote || o.rationale || "";
   return `<div class="flag fl-${cls}"><h4>${esc(title)}${level ? ` <span class="tag ${cls}">${esc(level)}</span>` : ""}</h4>
-    ${o.description ? `<p>${esc(o.description)}</p>` : ""}
-    ${o.evidence ? `<p class="quote">${esc(o.evidence)}</p>` : ""}</div>`;
+    ${desc ? `<p>${esc(desc)}</p>` : ""}
+    ${ev ? `<p class="quote">${esc(ev)}</p>` : ""}</div>`;
 }
+const FLAG_KEYS = ["title","type","flag","signal","pattern","action","name"];
+const BODY_KEYS = ["description","evidence","quote","rationale"];
 const isFlagList = v => Array.isArray(v) && v.length && typeof v[0] === "object" &&
-  ("title" in v[0] || "type" in v[0]) && ("description" in v[0] || "evidence" in v[0]);
+  FLAG_KEYS.some(k => k in v[0]) && BODY_KEYS.some(k => k in v[0]);
 
 function renderValue(k, v, good){
   if(SKIP.has(k) || v === null || v === undefined || v === "") return "";
