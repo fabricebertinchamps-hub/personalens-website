@@ -259,6 +259,36 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
 .kvrow:nth-child(odd){background:var(--cream-warm)}
 .kvrow b{font-weight:600;color:var(--ink)}
 .kvrow span{color:var(--text-2);text-align:right}
+/* growth roadmap — numbered journey steps */
+.roadmap-journey{position:relative;padding-left:36px}
+.roadmap-journey::before{content:"";position:absolute;left:15px;top:28px;bottom:28px;width:2px;background:linear-gradient(180deg,var(--lensc,var(--sage)),rgba(127,173,144,.2))}
+.rm-step{position:relative;margin-bottom:20px;background:var(--elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 18px 16px 16px;transition:box-shadow .2s}
+.rm-step:last-child{margin-bottom:0}
+.rm-num{position:absolute;left:-36px;top:16px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;z-index:1}
+.rm-step:nth-child(1) .rm-num{background:#7FAD90}
+.rm-step:nth-child(2) .rm-num{background:#6BA27E}
+.rm-step:nth-child(3) .rm-num{background:#57976C}
+.rm-step:nth-child(4) .rm-num{background:#438C5A}
+.rm-step:nth-child(5) .rm-num{background:#2F8148}
+.rm-step:nth-child(n+6) .rm-num{background:var(--sage)}
+.rm-step h4{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--ink)}
+.rm-step p{margin:0 0 8px;font-size:14px;line-height:1.55;color:var(--text-2)}
+.rm-actions{list-style:none;padding:0;margin:0}
+.rm-actions li{position:relative;padding:5px 0 5px 22px;font-size:13.5px;color:var(--text-2);line-height:1.5}
+.rm-actions li::before{content:"";position:absolute;left:0;top:10px;width:14px;height:14px;border:2px solid var(--lensc,var(--sage));border-radius:3px}
+/* score dashboard — ring + sub-scores */
+.score-dash{text-align:center;padding:8px 0 12px}
+.score-dash .ring{margin:0 auto 16px}
+.score-subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:left}
+/* narrative block — editorial callout */
+.narr-block{background:linear-gradient(135deg,var(--cream-warm),var(--elevated));border-radius:var(--radius-sm);padding:20px;margin-bottom:14px;border-left:4px solid var(--lensc,var(--sage))}
+.narr-block h3{margin:0 0 10px;font-size:17px;font-weight:800;color:var(--ink)}
+.narr-block p{font-size:15px;line-height:1.65;color:var(--text-2);margin:0 0 10px}
+.narr-block p:last-child{margin-bottom:0}
+.narr-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0 0}
+.narr-kv-item{padding:10px 12px;background:var(--card);border-radius:10px;border:1px solid var(--border)}
+.narr-kv-item b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-3);margin-bottom:3px}
+.narr-kv-item span{font-size:14.5px;font-weight:600;color:var(--ink)}
 .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
 .repbar{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 12px;background:var(--cream);box-shadow:0 -14px 18px -10px var(--cream);margin-top:18px;z-index:5}
 #out{padding-bottom:6px}
@@ -2588,21 +2618,39 @@ const sevClass = (v, good) => SEV[String(v||"").toUpperCase()] || (good ? "good"
 
 // emoji map for section headers
 const SEC_EMOJI = {
-  relationship_energy:"\u2764\uFE0F\u200D\uD83D\uDD25", interest_signals:"\uD83D\uDCAB",
-  green_flags:"\uD83D\uDC9A", red_flags:"\uD83D\uDEA9", communication_patterns:"\uD83D\uDCAC",
-  emotional_dynamics:"\uD83C\uDF0A", attachment_analysis:"\uD83D\uDD17", power_dynamics:"\u2696\uFE0F",
-  conflict_resolution:"\uD83E\uDD1D", growth_areas:"\uD83C\uDF31", roadmap:"\uD83D\uDDFA\uFE0F",
-  compatibility:"\uD83E\uDDE9", trust_vulnerability:"\uD83D\uDEE1\uFE0F",
-  conversation_dynamics:"\uD83D\uDDE3\uFE0F", support_patterns:"\uD83E\uDD32",
-  boundary_respect:"\uD83D\uDEA7", humor_playfulness:"\uD83D\uDE04",
-  future_outlook:"\uD83D\uDD2E", strengths:"\u2B50", concerns:"\u26A0\uFE0F",
-  working_well:"\u2705", needs_attention:"\uD83D\uDCA1",
-  family_roles:"\uD83C\uDFE0", generational_patterns:"\uD83C\uDF33",
-  emotional_climate:"\u2600\uFE0F", group_cohesion:"\uD83E\uDDF2",
-  leadership_patterns:"\uD83D\uDC51", network_mapping:"\uD83D\uDD78\uFE0F",
-  individual_profiles:"\uD83D\uDC64", key_findings:"\uD83D\uDD0D",
-  professional_dynamics:"\uD83D\uDCBC", workplace_energy:"\u26A1",
-  team_dynamics:"\uD83E\uDD1C\uD83E\uDD1B", mentoring:"\uD83C\uDF93"
+  // Romantic lens
+  relationship_energy:"❤️‍🔥", interest_signals:"✨", communication_dynamic:"💬",
+  emotional_depth:"🫧", attachment_indicators:"🔗", green_flags:"💚",
+  red_flags:"🚩", caution_areas:"⚠️", your_patterns:"🔄",
+  growth_roadmap:"🧭", relationship_trajectory:"📈",
+  // Self lens
+  portrait:"🖼️", identity:"🪞", connection:"🌐", emotional_world:"🌊",
+  patterns:"🔮", superpowers:"⚡", persona_card:"🎭",
+  // Friendship lens
+  archetype_card:"🃏", friendship_pulse:"💛", give_and_take:"⚖️",
+  watch_zones:"👀", communication_dna:"🧬", trajectory:"🚀",
+  // Professional lens
+  dynamic_card:"⚙️", power_influence:"👑", communication_effectiveness:"🎯",
+  collaboration:"🤝", emotional_intelligence:"🧠",
+  // Family lens
+  family_dynamic_card:"🏠", roles_and_scripts:"🎬", boundary_landscape:"🚧",
+  communication_archaeology:"🔍", emotional_ledger:"📊",
+  attachment_and_loyalty:"🛡️",
+  // Shared / generic
+  communication_patterns:"💬", emotional_dynamics:"🌊",
+  attachment_analysis:"🔗", power_dynamics:"⚖️",
+  conflict_resolution:"🤝", growth_areas:"🌱", roadmap:"🗺️",
+  compatibility:"🧩", trust_vulnerability:"🛡️",
+  conversation_dynamics:"🗣️", support_patterns:"🤲",
+  boundary_respect:"🚧", humor_playfulness:"😄",
+  future_outlook:"🔮", strengths:"⭐", concerns:"⚠️",
+  working_well:"✅", needs_attention:"💡",
+  family_roles:"🏠", generational_patterns:"🌳",
+  emotional_climate:"☀️", group_cohesion:"🧲",
+  leadership_patterns:"👑", network_mapping:"🕸️",
+  individual_profiles:"👤", key_findings:"🔍",
+  professional_dynamics:"💼", workplace_energy:"⚡",
+  team_dynamics:"🤜🤛", mentoring:"🎓"
 };
 function sEmoji(key){ return SEC_EMOJI[key] || "\uD83D\uDCD6" }
 // bar color class by score
@@ -2699,6 +2747,142 @@ function sectionBadge(key, v){
   return "";
 }
 
+// --- Growth Roadmap: numbered visual journey ---
+function renderGrowthRoadmap(v){
+  // v is an object with sub-keys (steps, action_items, etc.) or an array of steps
+  let steps = [];
+  if(Array.isArray(v)){
+    steps = v;
+  } else if(typeof v === "object"){
+    // Try to find step-like arrays in the object
+    let summary = "";
+    for(const [sk,sv] of Object.entries(v)){
+      if(sk === "summary" || sk === "overall_summary"){ summary = sv; continue }
+      if(Array.isArray(sv) && sv.length && typeof sv[0] === "object"){
+        steps = steps.concat(sv.map(item => {
+          const title = item.title || item.step || item.name || item.action || item.area || "";
+          const desc = item.description || item.rationale || item.explanation || item.why || "";
+          const actions = item.action_items || item.actions || item.steps || item.suggestions || [];
+          const timeframe = item.timeframe || item.timeline || item.when || "";
+          const priority = item.priority || item.urgency || "";
+          return { title, desc, actions: Array.isArray(actions) ? actions : [actions], timeframe, priority };
+        }));
+      } else if(Array.isArray(sv) && sv.every(x => typeof x === "string")){
+        // flat list of action items — wrap each into a step
+        steps = sv.map(item => ({ title:item, desc:"", actions:[], timeframe:"", priority:"" }));
+      }
+    }
+    // If we still have no steps, treat top-level keys as steps
+    if(!steps.length){
+      for(const [sk,sv] of Object.entries(v)){
+        if(sk === "summary" || sk === "overall_summary" || SKIP.has(sk)) continue;
+        if(typeof sv === "object" && sv){
+          const title = sv.title || sv.step || sv.name || TITLE(sk);
+          const desc = sv.description || sv.rationale || sv.explanation || "";
+          const actions = sv.action_items || sv.actions || sv.steps || sv.suggestions || [];
+          const timeframe = sv.timeframe || sv.timeline || sv.when || "";
+          const priority = sv.priority || sv.urgency || "";
+          steps.push({ title, desc, actions: Array.isArray(actions) ? actions : [actions], timeframe, priority });
+        } else if(typeof sv === "string"){
+          steps.push({ title:TITLE(sk), desc:sv, actions:[], timeframe:"", priority:"" });
+        }
+      }
+    }
+    // Prepend summary if present
+    if(summary) return `<p class="lede-sum">${esc(summary)}</p>` + renderGrowthSteps(steps);
+  }
+  return renderGrowthSteps(steps);
+}
+function renderGrowthSteps(steps){
+  if(!steps.length) return "";
+  return `<div class="roadmap-journey">${steps.map((s,i) => {
+    const actionsHtml = s.actions && s.actions.length
+      ? `<ul class="rm-actions">${s.actions.map(a => `<li>${esc(typeof a === "object" ? (a.action || a.title || a.step || JSON.stringify(a)) : a)}</li>`).join("")}</ul>` : "";
+    const meta = [s.timeframe, s.priority].filter(Boolean).map(m => `<span class="tag mild">${esc(m)}</span>`).join(" ");
+    return `<div class="rm-step"><span class="rm-num">${i+1}</span>
+      <h4>${esc(s.title)}${meta ? " " + meta : ""}</h4>
+      ${s.desc ? `<p>${esc(s.desc)}</p>` : ""}
+      ${actionsHtml}</div>`;
+  }).join("")}</div>`;
+}
+
+// --- Score Dashboard: ring chart + sub-dimension bars ---
+function renderScoreDashboard(k, v){
+  if(!v || typeof v !== "object") return "";
+  const overall = v.overall_score ?? v.score;
+  let html = `<div class="score-dash">${ring(overall, 100)}`;
+  // Render sub-dimensions as bars
+  const subs = [];
+  for(const [dk,dv] of Object.entries(v)){
+    if(SKIP.has(dk) || dk === "overall_score" || dk === "score" || dk === "summary" || dk === "overall_summary" || dk === "label" || dk === "trend" || dk === "partner_archetype" || dk === "overall_count") continue;
+    if(typeof dv === "number" && dv >= 0 && dv <= 100) subs.push(bar(dk, dv));
+    else if(dv && typeof dv === "object" && "score" in dv) subs.push(bar(dk, dv.score, dv.evidence));
+    else if(dv && typeof dv === "object" && dv.dimensions){
+      for(const [ddk,ddv] of Object.entries(dv.dimensions)){
+        if(ddv && typeof ddv === "object") subs.push(bar(ddk, ddv.score, ddv.evidence));
+        else if(typeof ddv === "number") subs.push(bar(ddk, ddv));
+      }
+    }
+  }
+  if(subs.length) html += `<div class="score-subs">${subs.join("")}</div>`;
+  // Summary text
+  const sumText = v.summary || v.overall_summary || "";
+  if(sumText) html += `<p class="lede-sum" style="text-align:left;margin-top:14px">${esc(sumText)}</p>`;
+  // Remaining non-score fields
+  for(const [dk,dv] of Object.entries(v)){
+    if(SKIP.has(dk) || dk === "overall_score" || dk === "score" || dk === "summary" || dk === "overall_summary" || dk === "label" || dk === "trend" || dk === "partner_archetype" || dk === "overall_count") continue;
+    if(typeof dv === "number" && dv >= 0 && dv <= 100) continue; // already rendered
+    if(dv && typeof dv === "object" && "score" in dv && Object.keys(dv).length <= 3) continue;
+    if(dv && typeof dv === "object" && dv.dimensions) continue;
+    html += renderValue(dk, dv, false);
+  }
+  html += `</div>`;
+  return html;
+}
+
+// --- Narrative Block: editorial callout for card/persona sections ---
+function renderNarrativeBlock(k, v){
+  if(!v || typeof v !== "object") return "";
+  let html = `<div class="narr-block">`;
+  // Title from the data or key
+  const title = v.title || v.name || v.archetype || v.type || v.role || "";
+  if(title) html += `<h3>${esc(title)}</h3>`;
+  // Summary/description
+  const desc = v.summary || v.description || v.overall_summary || v.overview || "";
+  if(desc) html += `<p>${esc(desc)}</p>`;
+  // Key-value grid for short string fields
+  const kvItems = [];
+  const textFields = [];
+  for(const [dk,dv] of Object.entries(v)){
+    if(SKIP.has(dk) || dk === "title" || dk === "name" || dk === "summary" || dk === "description" || dk === "overall_summary" || dk === "overview" || dk === "archetype" || dk === "type" || dk === "role") continue;
+    if(typeof dv === "string" && dv.length <= 80) kvItems.push({k:dk, v:dv});
+    else textFields.push([dk, dv]);
+  }
+  if(kvItems.length) html += `<div class="narr-kv">${kvItems.map(x => `<div class="narr-kv-item"><b>${esc(TITLE(x.k))}</b><span>${esc(x.v)}</span></div>`).join("")}</div>`;
+  html += `</div>`;
+  // Render remaining complex fields normally
+  for(const [dk,dv] of textFields){
+    html += renderValue(dk, dv, /green|strength|positive/i.test(dk));
+  }
+  return html;
+}
+
+// --- Template detection for section rendering ---
+function detectTemplate(k, v){
+  // Growth roadmap → journey steps
+  if(/roadmap|growth_roadmap/i.test(k)) return "roadmap";
+  // Card/persona sections → narrative block
+  if(/card|persona|portrait|archetype|identity/i.test(k) && typeof v === "object" && !Array.isArray(v)) return "narrative";
+  // Sections with overall_score + sub-dimensions → score dashboard
+  if(typeof v === "object" && !Array.isArray(v)){
+    if(typeof v.overall_score === "number" || typeof v.score === "number"){
+      const numKeys = Object.values(v).filter(x => typeof x === "number" && x >= 0 && x <= 100).length;
+      if(numKeys >= 2) return "dashboard";
+    }
+  }
+  return "default";
+}
+
 // What the report on screen is about: kept apart from the form, so an older
 // reading can be opened while something else is being prepared.
 let repMeta = { lens:null, who:"", n:0, sample:false };
@@ -2769,7 +2953,12 @@ function render(data, meta){
   html += entries.map(([k,v], i) => {
     const good = /green|strength|positive|working|roadmap|growth/i.test(k);
     const badge = sectionBadge(k, v);
-    const body = Array.isArray(v) && isFlagList(v) ? v.map(x => flagCard(x, good)).join("")
+    const tpl = detectTemplate(k, v);
+    let body;
+    if(tpl === "roadmap") body = renderGrowthRoadmap(v);
+    else if(tpl === "dashboard") body = renderScoreDashboard(k, v);
+    else if(tpl === "narrative") body = renderNarrativeBlock(k, v);
+    else body = Array.isArray(v) && isFlagList(v) ? v.map(x => flagCard(x, good)).join("")
                : typeof v === "object" ? renderObject(v, good) : renderValue(k, v, good);
     if(!body.trim()) return "";
     return `<details class="sect" ${i < 4 ? "open" : ""} style="--lensc:${colour}">
