@@ -43,11 +43,6 @@
 .rep-hero .sampletag{display:inline-block;margin:0 0 14px 8px;background:#FBB35F;color:#25375B;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .sample-cta{background:var(--cream-warm);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;margin:0 0 16px;font-size:14.5px;color:var(--text-2);line-height:1.5}
 .sample-cta .btn{margin-top:10px}
-.sample-tabs{margin:14px 0 0;flex-wrap:wrap}
-.sample-chat{margin-top:12px}.sample-chat summary{cursor:pointer;font-weight:600;color:var(--ink)}
-.sample-chat div{max-height:340px;overflow:auto;margin-top:8px;background:#fff;border-radius:10px;padding:10px 14px}.sample-chat p{margin:0 0 7px;font-size:14px}
-#out,#p1,#p2,#p3{scroll-margin-top:76px}
-.see-sample{margin:14px 0 0}
 .steps-rail{display:flex;gap:6px;margin:22px 0 26px}
 .rail{flex:1;height:4px;border-radius:2px;background:var(--border)}
 .rail.on{background:var(--navy)}
@@ -244,35 +239,66 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
 @keyframes shimmer{to{transform:translateX(100%)}}
 
 /* ---------- message scanner ---------- */
-.scanner{position:relative;height:280px;overflow:hidden;border-radius:var(--radius-sm);background:linear-gradient(180deg,rgba(37,55,91,.03) 0%,rgba(37,55,91,.06) 100%);margin:18px 0 6px;border:1px solid var(--border)}
+.scanner{position:relative;height:340px;overflow:hidden;border-radius:12px;
+  background:linear-gradient(175deg,color-mix(in srgb,var(--lensc,var(--navy)) 4%,var(--card)) 0%,color-mix(in srgb,var(--lensc,var(--navy)) 8%,var(--card)) 100%);
+  margin:20px 0 10px;border:1px solid color-mix(in srgb,var(--lensc,var(--navy)) 12%,var(--border));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 12px rgba(37,55,91,.06)}
+@media(min-width:600px){.scanner{height:380px}}
 .scanner::before,.scanner::after{content:"";position:absolute;left:0;right:0;z-index:3;pointer-events:none}
-.scanner::before{top:0;height:50px;background:linear-gradient(to bottom,var(--card) 0%,transparent 100%)}
-.scanner::after{bottom:0;height:50px;background:linear-gradient(to top,var(--card) 0%,transparent 100%)}
-.scan-track{position:relative;padding:14px 16px;will-change:transform}
-.scan-msg{display:flex;flex-direction:column;margin-bottom:6px;max-width:82%;animation:scanIn .3s ease-out both}
+.scanner::before{top:0;height:70px;background:linear-gradient(to bottom,color-mix(in srgb,var(--lensc,var(--navy)) 5%,var(--card)) 0%,transparent 100%)}
+.scanner::after{bottom:0;height:80px;background:linear-gradient(to top,color-mix(in srgb,var(--lensc,var(--navy)) 6%,var(--card)) 0%,transparent 100%)}
+.scan-track{position:relative;padding:18px 20px;will-change:transform}
+@media(min-width:600px){.scan-track{padding:20px 28px}}
+.scan-msg{display:flex;flex-direction:column;margin-bottom:8px;max-width:78%;animation:scanIn .3s ease-out both}
 .scan-msg.me{align-self:flex-end;margin-left:auto}
-.scan-msg .s-name{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:2px;padding-left:2px}
-.scan-msg .s-bubble{font-size:13px;line-height:1.45;padding:9px 13px;border-radius:14px;color:var(--ink);word-break:break-word;position:relative}
+.scan-msg .s-name{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);margin-bottom:3px;padding-left:4px}
+.scan-msg .s-bubble{font-size:14px;line-height:1.5;padding:10px 15px;border-radius:16px;color:var(--ink);word-break:break-word;position:relative;
+  transition:box-shadow .4s}
 .scan-msg:not(.me) .s-bubble{background:var(--elevated);border:1px solid var(--border);border-bottom-left-radius:4px}
-.scan-msg.me .s-bubble{background:color-mix(in srgb,var(--lensc,var(--navy)) 12%,var(--card));border:1px solid color-mix(in srgb,var(--lensc,var(--navy)) 20%,var(--border));border-bottom-right-radius:4px}
-.scan-msg .s-time{font-size:9.5px;color:var(--text-3);margin-top:2px;padding-left:2px;opacity:.7}
+.scan-msg.me .s-bubble{background:color-mix(in srgb,var(--lensc,var(--navy)) 10%,var(--card));
+  border:1px solid color-mix(in srgb,var(--lensc,var(--navy)) 16%,var(--border));border-bottom-right-radius:4px}
+.scan-msg .s-time{font-size:10px;color:var(--text-3);margin-top:3px;padding-left:4px;opacity:.6}
 @keyframes scanIn{from{opacity:0;transform:translateY(6px)}}
 
-/* scan line */
-.scan-beam{position:absolute;left:0;right:0;height:2px;z-index:2;pointer-events:none;
-  background:linear-gradient(90deg,transparent 0%,var(--lensc,var(--navy)) 20%,var(--lensc,var(--navy)) 80%,transparent 100%);
-  box-shadow:0 0 12px 3px color-mix(in srgb,var(--lensc,var(--navy)) 50%,transparent);
-  opacity:.7;animation:beamSweep 3.2s ease-in-out infinite}
-@keyframes beamSweep{0%{top:10%}50%{top:85%}100%{top:10%}}
+/* scan glow — soft gradient band instead of harsh line */
+.scan-beam{position:absolute;left:0;right:0;height:48px;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--lensc,var(--navy)) 12%,transparent) 40%,
+  color-mix(in srgb,var(--lensc,var(--navy)) 12%,transparent) 60%,transparent 100%);
+  opacity:1;animation:beamSweep 2.8s ease-in-out infinite}
+.scan-beam::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:1.5px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lensc,var(--navy)) 50%,transparent) 25%,
+  var(--lensc,var(--navy)) 50%,color-mix(in srgb,var(--lensc,var(--navy)) 50%,transparent) 75%,transparent);
+  border-radius:1px;opacity:.6}
+@keyframes beamSweep{0%{top:5%}50%{top:80%}100%{top:5%}}
 
 /* highlighted words */
-.scan-hl{display:inline;position:relative;background:color-mix(in srgb,var(--lensc,var(--navy)) 18%,transparent);border-radius:3px;padding:0 2px;animation:hlPulse 1.8s ease-out forwards}
-.scan-hl::after{content:attr(data-tag);position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--lensc,var(--navy));white-space:nowrap;background:color-mix(in srgb,var(--lensc,var(--navy)) 10%,var(--card));border:1px solid color-mix(in srgb,var(--lensc,var(--navy)) 25%,var(--border));border-radius:4px;padding:2px 6px;opacity:0;animation:tagIn .4s .15s ease-out forwards;pointer-events:none}
-@keyframes hlPulse{0%{background:color-mix(in srgb,var(--lensc,var(--navy)) 35%,transparent)}100%{background:color-mix(in srgb,var(--lensc,var(--navy)) 12%,transparent)}}
-@keyframes tagIn{to{opacity:1}}
+.scan-hl{display:inline;position:relative;
+  background:color-mix(in srgb,var(--lensc,var(--navy)) 22%,transparent);
+  border-radius:3px;padding:1px 3px;animation:hlPulse 2.2s ease-out forwards}
+.scan-hl::after{content:attr(data-tag);position:absolute;bottom:calc(100% + 4px);left:50%;
+  transform:translateX(-50%) scale(.92);font-size:9px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:color-mix(in srgb,var(--lensc,var(--navy)) 85%,var(--ink));
+  white-space:nowrap;
+  background:color-mix(in srgb,var(--lensc,var(--navy)) 8%,var(--card));
+  border:1px solid color-mix(in srgb,var(--lensc,var(--navy)) 20%,var(--border));
+  border-radius:6px;padding:3px 8px;
+  opacity:0;animation:tagIn .35s .1s ease-out forwards;pointer-events:none;
+  box-shadow:0 2px 8px rgba(37,55,91,.08)}
+@keyframes hlPulse{0%{background:color-mix(in srgb,var(--lensc,var(--navy)) 30%,transparent)}100%{background:color-mix(in srgb,var(--lensc,var(--navy)) 10%,transparent)}}
+@keyframes tagIn{to{opacity:1;transform:translateX(-50%) scale(1)}}
 
-/* scanner label */
-.scan-label{position:absolute;bottom:8px;right:12px;z-index:4;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);opacity:.6}
+/* scanner status bar */
+.scan-label{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:4;
+  display:flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--lensc,var(--navy)) 60%,var(--text-3));opacity:.85;
+  background:color-mix(in srgb,var(--lensc,var(--navy)) 6%,var(--card));
+  border:1px solid color-mix(in srgb,var(--lensc,var(--navy)) 15%,var(--border));
+  border-radius:20px;padding:5px 14px}
+.scan-label::before{content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--lensc,var(--navy));animation:scanPulse 1.6s ease-in-out infinite}
+@keyframes scanPulse{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.scan-label{transition:opacity .25s ease}
 .sw{transition:background .3s,color .3s}
 
 .phases{display:flex;justify-content:space-between;list-style:none;margin:8px 0 0;padding:0}
@@ -388,8 +414,6 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
   </div>
   <p class="lede" style="color:var(--text-2);margin:0 0 4px;font-size:16px">Six lenses, one real conversation, a structured reading in about three minutes.</p>
 
-  <p class="see-sample"><button type="button" class="sample-btn" onclick="trySample()">See a finished reading first<span>A made-up chat, already read. Opens at once.</span></button></p>
-
   <div class="steps-rail"><div class="rail on" id="r1"></div><div class="rail" id="r2"></div><div class="rail" id="r3"></div><div class="rail" id="r4"></div></div>
 
   <div id="err" class="err hide"></div>
@@ -417,7 +441,7 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
     <div class="src-grid" id="srcGrid"></div>
     <p class="privacy-line" id="privacyLine">Your chat is sent securely to an AI model that writes your reading. We do not keep it. No account. <a id="privacyLink" href="/guides/is-it-safe-to-upload-chat-to-ai.html">Is it safe?</a></p>
     <div class="sample-row">
-<button type="button" class="sample-btn" id="sampleBtn" onclick="trySample()">No chat handy? See a finished reading<span>A made-up chat, read with the lens you picked. Free, and it does not use your reading.</span></button>
+      <button type="button" class="sample-btn" id="sampleBtn" onclick="trySample()">No chat handy? Try a sample conversation<span>A short, made-up chat for the lens you picked. Free, and it does not use your reading.</span></button>
     </div>
 
     <div id="howWrap" class="hide" style="margin-top:22px">
@@ -544,7 +568,7 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
     <div class="scanner" id="scanner">
       <div class="scan-beam"></div>
       <div class="scan-track" id="scanTrack" style="display:flex;flex-direction:column"></div>
-      <span class="scan-label">scanning messages</span>
+      <span class="scan-label" id="scanLabel">Reading your conversation</span>
     </div>
     <p class="wlab">From your conversation</p>
     <div id="feat" class="feat" aria-live="polite"></div>
@@ -623,7 +647,7 @@ ul.bul li{margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--text-2)}
   </p>
 </div>
 
-<script src="/app/i18n.js?v=3"></script>
+<script src="/app/i18n.js?v=1"></script>
 <script>
 const API = "https://personalens-api.personalens.workers.dev";
 
@@ -1103,28 +1127,7 @@ const SAMPLES = {
   group: { me:"Bea", target:"Jonas", text:"[06/10/2026, 19:02:07] Jonas: Ok team. Hiking weekend. 7 to 9 November. Lake District. Who's in\n[06/10/2026, 19:03:24] Felix: in. as long as nobody makes me get up before 8\n[06/10/2026, 19:03:41] Bea: IN 🙌\n[06/10/2026, 19:05:58] Jonas: Felix we're climbing Helvellyn, we are getting up before 8\n[06/10/2026, 19:05:59] Felix: then I am out\n[06/10/2026, 19:05:59] Felix: (I'm in)\n[06/10/2026, 19:06:49] Bea: hahaha\n[06/10/2026, 19:30:06] Ines: I'm in too. Can I let you know about Friday though? Might have to work\n[06/10/2026, 19:31:23] Jonas: Sure. I'll find a cottage for 4 and we can sort the details later\n[06/10/2026, 19:32:40] Bea: Jonas the planner strikes again\n[06/10/2026, 19:32:57] Jonas: someone has to 😂\n[08/10/2026, 13:15:14] Jonas: Found two cottages. Option A: Grasmere, cosy, £95 each. Option B: Glenridding, by the lake, £120 each but has a hot tub\n[08/10/2026, 13:16:31] Felix: B. it's not even a question\n[08/10/2026, 13:16:48] Bea: B obviously 🛁\n[08/10/2026, 13:20:05] Jonas: Ines?\n[08/10/2026, 16:02:22] Jonas: @Ines?\n[08/10/2026, 18:44:39] Ines: Sorry, been in meetings all day. B is a bit much for me right now honestly. Could we do A?\n[08/10/2026, 18:46:56] Felix: hot tub though 😭\n[08/10/2026, 18:47:13] Bea: I'm happy with A! Cosy is good\n[08/10/2026, 18:50:30] Jonas: Ok A it is. Booking now so we don't lose it\n[08/10/2026, 18:51:47] Felix: rip hot tub, gone but not forgotten\n[08/10/2026, 18:52:04] Ines: Thanks guys, I appreciate it 🙏\n[15/10/2026, 20:10:21] Bea: Car sharing? I can drive, 4 seats\n[15/10/2026, 20:11:38] Felix: I call shotgun. I bring snacks and opinions\n[15/10/2026, 20:12:55] Jonas: I'll ride with Bea. Ines?\n[15/10/2026, 20:40:12] Ines: Still waiting to hear about Friday 😞 I might have to come up Saturday morning by train\n[15/10/2026, 20:41:29] Bea: No stress, we'll work it out\n[15/10/2026, 20:42:46] Jonas: Train gets into Windermere at 10ish, one of us can pick you up\n[15/10/2026, 20:43:03] Ines: That's so kind, thank you\n[22/10/2026, 11:00:20] Jonas: Kit check. Waterproofs, proper boots, head torch, layers. It'll be cold at the top\n[22/10/2026, 11:01:37] Felix: does a hoodie count as layers\n[22/10/2026, 11:01:54] Jonas: no\n[22/10/2026, 11:02:11] Felix: two hoodies?\n[22/10/2026, 11:02:28] Bea: 😂😂\n[22/10/2026, 11:03:45] Jonas: Felix I'm begging you\n[22/10/2026, 11:05:02] Felix: fine I'll borrow my brother's coat. it has a fur hood. I will look magnificent\n[22/10/2026, 11:06:19] Bea: we're going to have so many photos of you\n[22/10/2026, 11:30:36] Ines: Good news, I got Friday off! I can come with you all 🎉\n[22/10/2026, 11:31:53] Bea: YESSS\n[22/10/2026, 11:31:59] Jonas: Amazing 🙌\n[22/10/2026, 11:32:27] Felix: the gang is complete\n[30/10/2026, 21:15:44] Jonas: Proposed plan. Sat: Helvellyn via Striding Edge, leave 7:30. Sun: easy lake walk then pub lunch\n[30/10/2026, 21:17:01] Bea: Love it\n[30/10/2026, 21:20:18] Felix: 7:30 is a crime but I accept the plan\n[30/10/2026, 21:35:35] Ines: Can I say something? I'm a bit nervous about Striding Edge. I've read it's quite exposed and I'm not great with heights\n[30/10/2026, 21:37:52] Ines: I don't want to slow everyone down\n[30/10/2026, 21:39:09] Bea: You won't slow anyone down! We can do the other route up together if you want\n[30/10/2026, 21:40:26] Felix: honestly I'm also scared of it, I was just going to pretend I wasn't\n[30/10/2026, 21:40:43] Ines: haha really?\n[30/10/2026, 21:41:00] Felix: 100%. I have a fur hood, not a death wish\n[30/10/2026, 21:42:17] Jonas: Ok good to know. Let's do the Swirral Edge path instead, still great views, less scrambling\n[30/10/2026, 21:43:34] Jonas: Should have checked with everyone before planning the hard route, my bad\n[30/10/2026, 21:44:51] Ines: Thank you, that's a relief 🙏\n[07/11/2026, 18:20:08] Bea: Leaving mine in 10. Felix you better be outside\n[07/11/2026, 18:31:25] Felix: I'm outside. I've been outside for 6 minutes. I am a changed man\n[07/11/2026, 18:32:42] Bea: who are you\n[07/11/2026, 18:32:59] Jonas: screenshot this\n[07/11/2026, 22:47:16] Ines: The cottage is perfect. Thank you for organising Jonas\n[07/11/2026, 22:48:33] Jonas: Team effort 😊\n[07/11/2026, 22:50:50] Felix: the fireplace is my new best friend\n[07/11/2026, 22:51:07] Bea: we have known you for 9 years Felix\n[08/11/2026, 06:55:24] Jonas: Morning! Porridge in 15\n[08/11/2026, 06:58:41] Felix: why is it dark. why do we live like this\n[08/11/2026, 07:00:58] Bea: 😂\n[08/11/2026, 16:40:15] Jonas: What a day. Everyone made it up and down in one piece\n[08/11/2026, 16:41:32] Ines: I'm so glad I came. That view from the top 😍\n[08/11/2026, 16:42:49] Bea: Ines you were brilliant on the ridge\n[08/11/2026, 16:43:06] Ines: I was scared the whole time haha but it was worth it\n[08/11/2026, 16:44:23] Felix: I cried a bit at the summit but it was the wind\n[08/11/2026, 16:44:40] Bea: sure Felix\n[08/11/2026, 16:45:57] Felix: the wind 😤\n[10/11/2026, 09:30:14] Bea: Photos are in the shared album! Felix in the fur hood is my new wallpaper\n[10/11/2026, 09:45:31] Felix: I look like a heroic yak\n[10/11/2026, 09:46:48] Ines: majestic yak\n[10/11/2026, 09:50:05] Jonas: Same time next year? I'll start a list\n[10/11/2026, 09:51:22] Felix: of course you will\n[10/11/2026, 09:52:39] Bea: Jonas never change\n[10/11/2026, 09:55:56] Ines: Count me in. And maybe a hot tub next time? 😄\n[10/11/2026, 09:56:13] Felix: FINALLY. justice" },
 };
 // ==samples:end==
-// A finished reading of the sample chat, ready made for every lens and
-// language: opens at once, no waiting and no AI call.
-async function trySample(slug){
-  clearErr();
-  slug = LENS_BY_SLUG[slug] ? slug : lens ? slugOf(lens.id) : "romantic";
-  const lc = CODE_BY_LANG[$("lang").value] || "en";
-  try{
-    const r = await fetch(`/app/samples/${slug}.${lc}.json`);
-    if(!r.ok) throw new Error(r.status);
-    const d = await r.json();
-    track("import_method", { method: "sample" });
-    render(d.report, { lens: LENSES.find(l => l.id === LENS_BY_SLUG[slug]), who: d.who, n: d.n, sample: true, chat: d.chat, english: lc !== "en" && slug !== "romantic" });
-  }catch(e){ lens ? sampleLive() : showErr("The sample reading did not come through. Give it a minute and try again.") }
-}
-function sampleTop(){
-  const cur = slugOf(repMeta.lens.id);
-  return `<div class="sample-cta"><b>This is a sample reading of a made-up conversation.</b> <span>Yours reads your real chat the same way, and the first one is free.</span>
-      <br><button class="btn btn-primary" onclick="readMine()">Read my own conversation</button>
-      ${repMeta.chat ? `<div class="tabs sample-tabs">${LENSES.map(l => `<button class="tab${slugOf(l.id) === cur ? " on" : ""}" onclick="trySample('${slugOf(l.id)}')">${l.name}</button>`).join("")}</div>
-      <details class="sample-chat"><summary>Read the chat first</summary>${repMeta.english ? `<p>The sample chat is in English. Your own reading works in your language.</p>` : ""}<div data-notr>${repMeta.chat.map(m => `<p><b>${esc(m[0])}</b> ${esc(m[1])}</p>`).join("")}</div></details>` : ""}</div>`;
-}
-function sampleLive(){
+function trySample(){
   clearErr();
   if(!lens){
     showErr("Pick a lens first, then try the sample conversation for it.");
@@ -1942,42 +1945,52 @@ function tickAssemble(now){
 }
 
 // ---------- message scanner ----------
-const SCAN = { raf: null, offset: 0, speed: 0.35, hlTimer: null, hlCount: 0 };
-const SCAN_TAGS = ["emotion detected","pattern found","key phrase","tone shift","attachment cue","recurring theme","boundary language","repair attempt"];
+const SCAN = { raf: null, offset: 0, speed: 1.8, hlTimer: null, hlCount: 0, labelTimer: null, labelIdx: 0, height: 340 };
+const SCAN_TAGS = ["emotion","pattern","key phrase","tone shift","attachment style","recurring theme","boundary","repair attempt","avoidance","warmth","tension","vulnerability"];
+const SCAN_LABELS = ["Reading your conversation","Mapping emotional patterns","Detecting communication styles","Analysing attachment cues","Identifying recurring themes","Tracing relational dynamics"];
 
 function scannerInit(){
   const track = $("scanTrack");
   track.innerHTML = "";
-  SCAN.offset = 0; SCAN.hlCount = 0;
+  SCAN.offset = 0; SCAN.hlCount = 0; SCAN.labelIdx = 0;
+  // measure actual height
+  const scanEl = $("scanner");
+  SCAN.height = scanEl.offsetHeight || 340;
   const msgs = parsedMsgs.slice(-MAX_READ);
-  if(!msgs.length){ $("scanner").style.display = "none"; return }
-  $("scanner").style.display = "";
-  // render up to 120 messages as chat bubbles
-  const show = msgs.slice(-120);
+  if(!msgs.length){ scanEl.style.display = "none"; return }
+  scanEl.style.display = "";
+  const show = msgs.slice(-150);
   const me = meName;
   show.forEach(m => {
     const d = document.createElement("div");
     d.className = "scan-msg" + (m.name === me ? " me" : "");
     const nameEl = m.name !== me ? `<span class="s-name">${esc(m.name)}</span>` : "";
     const timeStr = Number.isFinite(m.time) ? new Date(m.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) : "";
-    // wrap individual words in spans for highlighting
-    const wordsHtml = esc(m.content.length > 200 ? m.content.slice(0, 197) + "…" : m.content)
-      .split(/(\s+)/).map(w => /\S/.test(w) ? `<span class="sw">${w}</span>` : w).join("");
+    const txt = m.content.length > 160 ? m.content.slice(0, 157) + "…" : m.content;
+    const wordsHtml = esc(txt).split(/(\s+)/).map(w => /\S/.test(w) ? `<span class="sw">${w}</span>` : w).join("");
     d.innerHTML = nameEl + `<span class="s-bubble">${wordsHtml}</span>` + (timeStr ? `<span class="s-time">${timeStr}</span>` : "");
     track.appendChild(d);
   });
-  // start auto-scroll
+  // duplicate content for seamless looping
+  const clone = track.innerHTML;
+  track.insertAdjacentHTML("beforeend", clone);
   scannerScroll();
-  // start highlighting random words
-  SCAN.hlTimer = setInterval(scannerHighlight, 1600);
+  SCAN.hlTimer = setInterval(scannerHighlight, 900);
+  // rotate status labels
+  SCAN.labelTimer = setInterval(() => {
+    SCAN.labelIdx = (SCAN.labelIdx + 1) % SCAN_LABELS.length;
+    const lbl = $("scanLabel");
+    if(lbl){ lbl.style.opacity = "0"; setTimeout(() => { lbl.textContent = SCAN_LABELS[SCAN.labelIdx]; lbl.style.opacity = ".85" }, 250) }
+  }, 4000);
 }
 
 function scannerScroll(){
   const track = $("scanTrack");
   if(!track) return;
   SCAN.offset += SCAN.speed;
-  const maxScroll = track.scrollHeight - 280;
-  if(SCAN.offset >= maxScroll) SCAN.offset = 0; // loop
+  // seamless loop: when first half scrolls out, reset to start
+  const halfH = track.scrollHeight / 2;
+  if(SCAN.offset >= halfH) SCAN.offset -= halfH;
   track.style.transform = `translateY(-${SCAN.offset}px)`;
   SCAN.raf = requestAnimationFrame(scannerScroll);
 }
@@ -1987,25 +2000,34 @@ function scannerHighlight(){
   if(!track) return;
   const words = track.querySelectorAll(".sw:not(.scan-hl)");
   if(!words.length) return;
-  // pick 1-2 random words visible-ish in the viewport
   const containerRect = $("scanner").getBoundingClientRect();
   const visible = Array.from(words).filter(w => {
     const r = w.getBoundingClientRect();
-    return r.top >= containerRect.top && r.bottom <= containerRect.bottom && w.textContent.length > 2;
+    return r.top >= containerRect.top + 40 && r.bottom <= containerRect.bottom - 50 && w.textContent.length > 2;
   });
   if(!visible.length) return;
-  const pick = visible[Math.floor(Math.random() * visible.length)];
+  // sometimes highlight 2-3 consecutive words for phrase effect
+  const startIdx = Math.floor(Math.random() * visible.length);
+  const span = Math.random() < 0.4 ? Math.min(2 + Math.floor(Math.random() * 2), visible.length - startIdx) : 1;
   const tag = SCAN_TAGS[SCAN.hlCount % SCAN_TAGS.length];
   SCAN.hlCount++;
-  pick.classList.add("scan-hl");
-  pick.setAttribute("data-tag", window.PLi18n ? PLi18n.t(tag) : tag);
-  // remove highlight after 2.5s
-  setTimeout(() => { pick.classList.remove("scan-hl"); pick.removeAttribute("data-tag") }, 2500);
+  for(let i = 0; i < span; i++){
+    const pick = visible[startIdx + i];
+    pick.classList.add("scan-hl");
+    if(i === 0) pick.setAttribute("data-tag", tag);
+  }
+  setTimeout(() => {
+    for(let i = 0; i < span; i++){
+      const pick = visible[startIdx + i];
+      if(pick){ pick.classList.remove("scan-hl"); pick.removeAttribute("data-tag") }
+    }
+  }, 2200);
 }
 
 function scannerStop(){
   if(SCAN.raf){ cancelAnimationFrame(SCAN.raf); SCAN.raf = null }
   if(SCAN.hlTimer){ clearInterval(SCAN.hlTimer); SCAN.hlTimer = null }
+  if(SCAN.labelTimer){ clearInterval(SCAN.labelTimer); SCAN.labelTimer = null }
 }
 
 // ---------- analysis ----------
@@ -2610,7 +2632,7 @@ function sectionBadge(key, v){
     if(typeof v.investment_score === "number") return v.investment_score + "/100";
     if(typeof v.overall_count === "number") return String(v.overall_count);
     if(v.overall_interest_level) return String(v.overall_interest_level);
-    if(v.primary_style) return String(v.primary_style).split(/[\s,;(]/)[0];
+    if(v.primary_style) return String(v.primary_style).split(" ")[0];
   }
   if(Array.isArray(v)) return String(v.length);
   return "";
@@ -2640,7 +2662,8 @@ function render(data, meta){
   if(cut){ headline = cut[1]; rest = cut[2] }
   const headCls = headline.length > 150 ? " long" : "";
 
-  let html = repMeta.sample ? sampleTop() : "";
+  let html = repMeta.sample ? `<div class="sample-cta"><b>This is a sample reading of a made-up conversation.</b> Yours reads your real chat the same way, and the first one is free.
+      <br><button class="btn btn-primary" onclick="readMine()">Read my own conversation</button></div>` : "";
   html += `<div class="rep-hero">
       <span class="lenstag"><img src="/assets/${lens_ ? lens_.icon : "appicon.png"}" alt="">${esc(lens_ ? lens_.name : "")} Lens</span>${repMeta.sample ? `<span class="sampletag">Sample reading</span>` : ""}
       ${headline ? `<h2 class="${headCls.trim()}">${esc(headline)}</h2>` : ""}
@@ -2670,8 +2693,7 @@ function render(data, meta){
       </details>`;
   }).join("");
 
-  if(repMeta.sample) html += `<div class="sample-cta" style="margin-top:16px"><b>Curious what yours says?</b> <span>Your first reading is free. No account.</span></div>`;
-  html += repMeta.sample ? `<div class="repbar"><button class="btn btn-primary" onclick="readMine()">Read my own conversation</button></div>` : `<div class="repbar">
+  html += `<div class="repbar">
       <button class="btn btn-primary" onclick="shareImage()">Share image</button>
       <button class="btn" style="background:var(--cream-warm);color:var(--ink)" onclick="shareReport()">Share text</button>
       <button class="btn" style="background:var(--cream-warm);color:var(--ink)" onclick="printReport()">PDF</button>
@@ -2805,7 +2827,7 @@ function libClear(){
   b.textContent = "Delete all my readings"; paintLib(); toast("All readings deleted from this browser.");
 }
 function readMine(){
-  $(lens ? "p2" : "p1").scrollIntoView({behavior:"smooth",block:"start"});
+  $("p2").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function printReport(){
   document.querySelectorAll("#out details.sect").forEach(d => d.open = true);
@@ -2882,8 +2904,6 @@ $("lang").addEventListener("change", () => { paintPlans(); paintRestore(); apply
   try{ if(dl.src) sessionStorage.setItem("pl_src", dl.src) }catch(_){}
   // a lens in the link behaves exactly like tapping it
   if(dl.lensId) pickLens(dl.lensId);
-  const wantSample = (new URLSearchParams(location.search).get("sample") || "").toLowerCase();
-  if(LENS_BY_SLUG[wantSample]) await trySample(wantSample);
   await loadSession();
   let opened = false;
   try{ opened = !!sessionStorage.getItem("pl_opened"); sessionStorage.setItem("pl_opened", "1") }catch(_){}
@@ -2902,3 +2922,8 @@ $("lang").addEventListener("change", () => { paintPlans(); paintRestore(); apply
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5433df6084448bfb1126a4a7d790d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "https://raw.githubusercontent.com/fabricebertinchamps-hub/personalens-website/main/app/index.html" ("https://raw.githubusercontent.com/fabricebertinchamps-hub/personalens-website/main/app/index.html")
