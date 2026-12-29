@@ -2730,7 +2730,8 @@ function render(data, meta){
   html += entries.map(([k,v], i) => {
     const good = /green|strength|positive|working|roadmap|growth/i.test(k);
     const badge = sectionBadge(k, v);
-    const body = typeof v === "object" ? renderObject(v, good) : renderValue(k, v, good);
+    const body = Array.isArray(v) && isFlagList(v) ? v.map(x => flagCard(x, good)).join("")
+               : typeof v === "object" ? renderObject(v, good) : renderValue(k, v, good);
     if(!body.trim()) return "";
     return `<details class="sect" ${i < 4 ? "open" : ""} style="--lensc:${colour}">
         <summary><span class="s-emoji">${sEmoji(k)}</span>${esc(TITLE(k))}${badge ? `<span class="badge">${esc(badge)}</span>` : ""}<span class="chev">&#9660;</span></summary>
